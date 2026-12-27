@@ -1,0 +1,3563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Café Sohala | The Celebration Space</title>
+
+    <!-- Bootstrap 5 -->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Bootstrap Icons -->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Navbar Styling -->
+
+    <style>
+
+        html {
+            scroll-padding-top: 86px;
+        }
+
+        .sohala-navbar {
+            background-color: #FFFAF2;
+            z-index: 1030;
+            padding: 0;
+            border-bottom: 1px solid #EDE3D4;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .navbar-brand {
+            height: 86px;
+            display: flex;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-logo {
+            width: 150px;
+            height: auto;
+        }
+
+        .contact-icons {
+            display: flex;
+            align-items: center;
+            width: 88px;
+        }
+
+        .contact-icons a {
+            color: #526B55;
+            font-size: 21px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-icons a:hover {
+            color: #B06900;
+        }
+
+        .navbar-nav .nav-link {
+            font-family: 'DM Sans', sans-serif;
+            color: #394A36;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 12px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #B06900;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background-color: #C5A477;
+            transform: translateX(-50%);
+            transition: width 0.35s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 75%;
+        }
+
+        .navbar-toggler {
+            width: 88px;
+            min-height: 44px;
+            border: none;
+            color: #526B55;
+            text-align: right;
+            padding-right: 10px;
+            font-size: 30px;
+        }
+
+        .navbar-toggler:focus-visible {
+            outline: 2px solid #C5A477;
+            box-shadow: none;
+        }
+
+        /* MOBILE AND TABLET NAVBAR */
+
+        @media (max-width: 1199px) {
+
+            .navbar-logo {
+                width: clamp(105px, 35vw, 145px);
+            }
+
+            .navbar-collapse {
+                background-color: #FFFAF2;
+                text-align: center;
+                max-height: calc(100dvh - 86px);
+                overflow-y: auto;
+            }
+
+            .navbar-nav {
+                padding: 15px 0 25px;
+            }
+
+            .navbar-nav .nav-link {
+                font-family: 'Playfair', Georgia, serif;
+                font-size: 21px;
+                padding: 13px 0;
+            }
+
+            .navbar-nav .nav-link:hover::after {
+                width: 40px;
+            }
+
+        }
+
+        /* SMALL MOBILE SCREENS */
+
+        @media (max-width: 360px) {
+
+            .navbar-logo {
+                width: 108px;
+            }
+
+            .contact-icons a {
+                font-size: 19px;
+            }
+
+            .navbar-toggler {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+<style id="sohala-mobile-layout">
+  @media (max-width: 767.98px) {
+    .sohala-navbar .contact-icons a[href^="tel:"],
+    .sohala-navbar .navbar-toggler {
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .sohala-navbar #navbarMenu {
+      box-sizing: border-box;
+      max-width: 100vw;
+      overflow-wrap: anywhere;
+    }
+
+    /* Keep the activity photos square and centred. */
+    #fit-fun .activity-card {
+      min-width: 0;
+      max-width: 100%;
+      text-align: center;
+    }
+    #fit-fun .activity-image,
+    #fit-fun .activity-image > img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center;
+      margin-inline: auto;
+    }
+    #fit-fun .activity-name {
+      margin: 18px 0 12px;
+      line-height: 1.25;
+    }
+    #fit-fun .activity-book-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      width: min(100%, 168px);
+      min-height: 46px;
+      height: auto;
+      margin: 0 auto;
+      padding: 10px 14px;
+      line-height: 1.4;
+      white-space: normal;
+    }
+
+    /* Keep horizontal swiping inside the events slider. */
+    #events .events-slider,
+    #events #eventsTrack,
+    #reviews .sr-view,
+    #find-us .sf-details {
+      min-width: 0;
+      max-width: 100%;
+    }
+    #events #eventsTrack { overflow-x: auto; }
+    #eventsTrack .event-info,
+    #reviews .sr-item,
+    #find-us .sf-place {
+      overflow-wrap: anywhere;
+    }
+    #eventsTrack .event-name,
+    #fit-fun .activity-name,
+    #find-us #sf-title {
+      text-wrap: balance;
+    }
+    .about-border img,
+    .cafe-menu-btn,
+    #eventsTrack img.event-image {
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 359px) {
+    section#find-us .sf-contact {
+      flex-direction: column;
+      gap: 0;
+    }
+    section#find-us .sf-contact::before { display: none; }
+  }
+</style>
+
+</head>
+
+<body id="top">
+
+    <!-- ===================================
+         OPENING LOGO ANIMATION
+    ==================================== -->
+
+    <div id="intro"
+         class="position-fixed top-0 start-0 w-100 h-100"
+         style="background: radial-gradient(
+            ellipse at center,
+            #FFFCF6 0%,
+            #FFF9EF 55%,
+            #F3E9DB 100%
+         );">
+
+        <div class="d-flex flex-column
+                    justify-content-center
+                    align-items-center h-100 px-4">
+
+            <div class="intro-brand">
+
+                <img src="images/logo.svg"
+                     alt="Café Sohala"
+                     class="img-fluid intro-logo"
+                     width="420">
+
+                <div class="gold-line"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================
+         PERMANENT NAVIGATION BAR
+    ==================================== -->
+
+    <nav class="navbar navbar-expand-xl
+                sticky-top sohala-navbar"
+         aria-label="Main navigation">
+
+        <div class="container-fluid px-2 px-xl-4">
+
+            <!-- PHONE AND EMAIL ICONS -->
+
+            <div class="contact-icons order-1 order-xl-3">
+<a href="tel:+919270190290" aria-label="Call Café Sohala">
+    <i class="bi bi-telephone"></i>
+</a>
+
+                <a href="#find-us"
+                   aria-label="Contact by email">
+
+                    <i class="bi bi-envelope"></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- PERMANENT CAFE LOGO -->
+
+            <a class="navbar-brand order-2 order-xl-1"
+               href="#top">
+
+                <img src="images/logo.svg"
+                     alt="Café Sohala"
+                     class="navbar-logo">
+
+            </a>
+
+
+            <!-- HAMBURGER MENU BUTTON -->
+
+            <button class="navbar-toggler order-3"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+
+            <!-- NAVIGATION MENU -->
+
+            <div class="collapse navbar-collapse
+                        order-4 order-xl-2"
+                 id="navbarMenu">
+
+                <ul class="navbar-nav mx-auto
+                           align-items-center gap-xl-3">
+
+                    <!-- HOME -->
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#top">
+                            Home
+                        </a>
+
+                    </li>
+
+                    <!-- ABOUT US -->
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#about">
+                            About Us
+                        </a>
+
+                    </li>
+
+                    <!-- CAFE -->
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#cafe">
+                            Café
+                        </a>
+
+                    </li>
+
+                    <!-- CELEBRATIONS AND EVENTS -->
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#events">
+                            Celebrations &amp; Events
+                        </a>
+
+                    </li>
+
+                    <!-- FIT AND FUN -->
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#fit-fun">
+                            Fit &amp; Fun
+                        </a>
+
+                    </li>
+
+                    <!-- GALLERY -->
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#gallery">
+                            Gallery
+                        </a>
+
+                    </li>
+
+                    <!-- REVIEWS -->
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#reviews">
+                            Reviews
+                        </a>
+
+                    </li>
+
+                    <!-- FIND US -->
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#find-us">
+                            Find Us
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ===================================
+         HOMEPAGE HERO SECTION
+    ==================================== -->
+
+    <section id="home"
+             class="hero-section position-relative
+                    overflow-hidden">
+
+        <!-- RESPONSIVE BANNER IMAGE -->
+
+        <picture>
+
+            <source media="(max-width: 767px)"
+                    srcset="images/hero-mobile.webp">
+
+            <img src="images/hero-desktop.webp"
+                 alt="Café Sohala Celebration Space"
+                 class="hero-image w-100 d-block"
+                 fetchpriority="high">
+
+        </picture>
+
+
+        <!-- BACKGROUND OVERLAY -->
+
+        <div class="hero-overlay"></div>
+
+
+        <!-- HERO CONTENT -->
+
+        <div class="hero-content position-absolute
+                    top-50 start-50 translate-middle
+                    text-center text-white w-100 px-3">
+
+            <p class="hero-welcome">
+                Welcome to the
+            </p>
+
+            <h1 class="hero-title">
+                Space of Celebration
+            </h1>
+
+            <a href="#events" class="event-btn">
+                Plan Your Event
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================================
+         ABOUT US SECTION
+    ==================================== -->
+
+   <!-- ===================================
+             ABOUT US SECTION
+==================================== -->
+
+<section id="about" class="about-section">
+
+    <div class="container">
+
+        <div class="row align-items-center
+                    justify-content-center gy-4 gy-lg-0">
+
+            <!-- Café Photograph -->
+
+            <div class="col-10 col-md-7 col-lg-5">
+
+                <div class="about-image-wrapper">
+
+                    <div class="about-border"></div>
+
+                    <img src="images/about-seating.webp.jpg"
+                         alt="Three men standing beneath the Café Sohala sign"
+                         class="about-image img-fluid w-100"
+                         width="1122"
+                         height="1402"
+                         loading="lazy">
+
+                </div>
+
+            </div>
+
+            <!-- Café Story -->
+
+            <div class="col-12 col-md-10 col-lg-6
+                        offset-lg-1 pt-3 pt-lg-0">
+
+                <div class="about-content
+                            text-center text-lg-start">
+
+                    <h2 class="about-title mt-0 mb-3">
+                        About Café Sohala
+                    </h2>
+
+                    <p class="about-description mb-3">
+                        Sohala means celebration in Marathi,
+                        and we believe even the smallest moments
+                        deserve to be celebrated.
+                    </p>
+
+                    <p class="about-description mb-0">
+                        From conversations over coffee and
+                        laughter over board games to birthdays
+                        and joyful gatherings, Café Sohala
+                        brings people together through good food
+                        and the warmth of togetherness.
+                    </p>
+
+                    <p class="about-tagline mt-4">
+                        Every moment deserves a Sohala.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- ===================================
+         CAFE SECTION
+    ==================================== -->
+
+
+    <!-- ===================================
+         CELEBRATIONS AND EVENTS
+    ==================================== -->
+
+
+    <!-- ===================================
+         FIT AND FUN
+    ==================================== -->
+
+
+    <!-- ===================================
+         GALLERY
+    ==================================== -->
+
+
+    <!-- ===================================
+         REVIEWS
+    ==================================== -->
+
+
+    <!-- ===================================
+         FIND US
+    ==================================== -->
+
+
+    <!-- ===================================
+         FOOTER
+    ==================================== -->
+
+<!-- ===================================
+            CAFÉ SECTION
+=================================== -->
+
+<section id="cafe" class="cafe-section">
+
+    <div class="container">
+
+        <!-- Café Heading -->
+
+        <div class="text-center">
+
+            <h2 class="cafe-title">
+                Our Café
+            </h2>
+
+        </div>
+
+        <!-- Café Photograph -->
+
+        <div class="row justify-content-center">
+
+            <div class="col-12 col-md-10 col-lg-9">
+
+                <div class="cafe-image-wrapper">
+
+                    <img src="images/cafe-sign.png"
+                         alt="Café Sohala coffee and snacks"
+                         class="cafe-image img-fluid w-100"
+                         width="1536"
+                         height="1024"
+                         loading="lazy">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- VIEW MENU BUTTON -->
+
+<div class="text-center">
+
+    <button type="button"
+            class="cafe-menu-btn"
+            id="openCafeMenu"
+            data-bs-toggle="modal"
+            data-bs-target="#cafeMenuModal">
+
+        View Menu
+
+    </button>
+
+</div>
+
+
+<!-- INTERACTIVE MENU -->
+
+<div class="modal fade"
+     id="cafeMenuModal"
+     tabindex="-1"
+     aria-labelledby="menuTitle"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-lg
+                modal-dialog-centered
+                modal-dialog-scrollable
+                modal-fullscreen-sm-down">
+
+        <div class="modal-content menu-content">
+
+            <!-- Menu Header -->
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-5" id="menuTitle">
+                    Café Sohala Menu
+                </h2>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+            <!-- Menu Pages -->
+
+            <div class="modal-body p-0">
+
+                <div id="menuBook" class="row g-0">
+
+                    <img src="images/menu/page-1.webp"
+                         class="menu-page col-12 col-lg-6"
+                         alt="Coffee Menu">
+
+                    <img src="images/menu/page-2.webp"
+                         class="menu-page col-12 col-lg-6"
+                         alt="Chai and Coolers">
+
+                    <img src="images/menu/page-3.webp"
+                         class="menu-page col-12 col-lg-6"
+                         alt="Café Bites">
+
+                    <img src="images/menu/page-4.webp"
+                         class="menu-page col-12 col-lg-6"
+                         alt="Desserts">
+
+                </div>
+
+            </div>
+
+            <!-- Menu Navigation -->
+
+            <div id="menuControls" hidden>
+
+                <button type="button" id="prevPage">
+                    &#8592;
+                </button>
+
+                <span id="pageNumber"></span>
+
+                <button type="button" id="nextPage">
+                    &#8594;
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- ===================================
+       CELEBRATIONS & EVENTS
+=================================== -->
+
+<section id="events" class="events-section">
+
+    <div class="container">
+
+        <!-- Section Heading -->
+
+        <div class="text-center">
+
+            <h2 class="events-title">
+                Celebrations & Events
+            </h2>
+
+        </div>
+
+        <!-- Event Slider -->
+
+        <div class="events-slider position-relative">
+
+            <div class="events-track d-flex
+                        flex-nowrap overflow-x-auto
+                        align-items-start"
+                 id="eventsTrack">
+
+                <!-- Birthday Parties -->
+
+                <details class="event-card col-12 col-md-6
+                                col-lg-4 px-2"
+                         name="sohala-events">
+
+                    <summary class="d-block text-center">
+
+                        <div class="event-image">
+
+                            <img src="images/events/birthday.webp"
+                                 alt="Birthday Party Decoration"
+                                 class="img-fluid w-100"
+                                 loading="lazy">
+
+                        </div>
+
+                        <span class="event-name">
+                            Birthday Parties
+                        </span>
+
+                    </summary>
+
+                    <p class="event-info">
+                        Celebrate another beautiful year with
+                        your favourite people, delicious food
+                        and a setting made for happy memories.
+                    </p>
+
+                </details>
+
+
+                <!-- Weddings -->
+
+                <details class="event-card col-12 col-md-6
+                                col-lg-4 px-2"
+                         name="sohala-events">
+
+                    <summary class="d-block text-center">
+
+                        <div class="event-image">
+
+                            <img src="images/events/wedding.jpg"
+                                 alt="Wedding Celebration"
+                                 class="img-fluid w-100"
+                                 loading="lazy">
+
+                        </div>
+
+                        <span class="event-name">
+                            Weddings
+                        </span>
+
+                    </summary>
+
+                    <p class="event-info">
+                        From intimate wedding ceremonies to
+                        joyful pre-wedding celebrations,
+                        begin your beautiful journey surrounded
+                        by the people you love.
+                    </p>
+
+                </details>
+
+
+                <!-- Garba Nights -->
+
+                <details class="event-card col-12 col-md-6
+                                col-lg-4 px-2"
+                         name="sohala-events">
+
+                    <summary class="d-block text-center">
+
+                        <div class="event-image">
+
+                            <img src="images/events/garba.jpg"
+                                 alt="Garba Night Celebration"
+                                 class="img-fluid w-100"
+                                 loading="lazy">
+
+                        </div>
+
+                        <span class="event-name">
+                            Garba Nights
+                        </span>
+
+                    </summary>
+
+                    <p class="event-info">
+                        Experience the colours of tradition,
+                        the rhythm of Garba and the joy
+                        of dancing together under festive lights.
+                    </p>
+
+                </details>
+
+
+                <!-- Freshers Parties -->
+
+                <details class="event-card col-12 col-md-6
+                                col-lg-4 px-2"
+                         name="sohala-events">
+
+                    <summary class="d-block text-center">
+
+                        <div class="event-image">
+
+                            <img src="images/events/freshers.jpg"
+                                 alt="Freshers Party"
+                                 class="img-fluid w-100"
+                                 loading="lazy">
+
+                        </div>
+
+                        <span class="event-name">
+                            Freshers' Parties
+                        </span>
+
+                    </summary>
+
+                    <p class="event-info">
+                        Welcome new beginnings with music,
+                        laughter, great food and friendships
+                        that last beyond college.
+                    </p>
+
+                </details>
+
+
+                <!-- Corporate Events -->
+
+                <details class="event-card col-12 col-md-6
+                                col-lg-4 px-2"
+                         name="sohala-events">
+
+                    <summary class="d-block text-center">
+
+                        <div class="event-image">
+
+                            <img src="images/events/corporate.jpg"
+                                 alt="Corporate Event"
+                                 class="img-fluid w-100"
+                                 loading="lazy">
+
+                        </div>
+
+                        <span class="event-name">
+                            Corporate Events
+                        </span>
+
+                    </summary>
+
+                    <p class="event-info">
+                        Bring your team together for meetings,
+                        networking evenings and celebrations
+                        of shared achievements.
+                    </p>
+
+                </details>
+
+            </div>
+
+            <!-- Slider Navigation -->
+
+            <div class="events-navigation text-center"
+                 id="eventsNavigation" hidden>
+
+                <button type="button"
+                        id="eventPrev"
+                        aria-label="Previous event">
+                    &#8592;
+                </button>
+
+                <button type="button"
+                        id="eventNext"
+                        aria-label="Next event">
+                    &#8594;
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================
+             FIT & FUN SECTION
+=================================== -->
+
+<section id="fit-fun" class="fit-fun-section">
+
+    <div class="container">
+
+        <!-- Section Heading -->
+
+        <div class="text-center">
+
+            <h2 class="fit-fun-title">
+                Fit & Fun
+            </h2>
+
+        </div>
+
+        <!-- Activities -->
+
+        <div class="row justify-content-center
+                    g-4 g-lg-5">
+
+            <!-- PICKLEBALL -->
+
+            <div class="col-12 col-md-8 col-lg-4">
+
+                <div class="activity-card text-center">
+
+                    <div class="activity-image">
+
+                        <img src="images/fit-fun/pickleball.webp"
+                             alt="Pickleball Court"
+                             class="img-fluid w-100"
+                             loading="lazy">
+
+                    </div>
+
+                    <h3 class="activity-name">
+                        Pickleball
+                    </h3>
+
+                    <button type="button"
+                            class="activity-book-btn"
+                            data-activity="Pickleball"
+                            disabled>
+                        Book Now
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- BASKETBALL -->
+
+            <div class="col-12 col-md-8 col-lg-4">
+
+                <div class="activity-card text-center">
+
+                    <div class="activity-image">
+
+                        <img src="images/fit-fun/basketball.webp"
+                             alt="Basketball Court"
+                             class="img-fluid w-100"
+                             loading="lazy">
+
+                    </div>
+
+                    <h3 class="activity-name">
+                        Basketball
+                    </h3>
+
+                    <button type="button"
+                            class="activity-book-btn"
+                            data-activity="Basketball"
+                            disabled>
+                        Book Now
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- YOGA -->
+
+            <div class="col-12 col-md-8 col-lg-4">
+
+                <div class="activity-card text-center">
+
+                    <div class="activity-image">
+
+                        <img src="images/fit-fun/yoga.webp"
+                             alt="Yoga Session"
+                             class="img-fluid w-100"
+                             loading="lazy">
+
+                    </div>
+
+                    <h3 class="activity-name">
+                        Yoga
+                    </h3>
+
+                    <button type="button"
+                            class="activity-book-btn"
+                            data-activity="Yoga"
+                            disabled>
+                        Book Now
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="sohala-photos" aria-labelledby="sg-heading">
+  <h2 id="sg-heading">Gallery</h2>
+  <div id="sg-album" role="region" aria-roledescription="carousel" aria-label="Café Sohala photos" hidden>
+    <p class="sg-hidden" id="sg-help">Swipe, tap the side photos or use the arrow keys to browse. Open the centre photo for a full-screen view.</p>
+    <button id="sg-autoplay" type="button" aria-label="Pause slideshow">Pause slideshow</button>
+    <canvas id="sg-art" aria-hidden="true"></canvas>
+    <button id="sg-leftCard" type="button" class="sg-photo" aria-label="Previous photo"></button>
+    <button id="sg-open" type="button" class="sg-photo" aria-label="Open full photo" aria-haspopup="dialog" aria-describedby="sg-help"></button>
+    <button id="sg-rightCard" type="button" class="sg-photo" aria-label="Next photo"></button>
+    <div id="sg-status" role="status" class="sg-hidden" aria-atomic="true"></div>
+  </div>
+
+  <dialog id="sg-lightbox" aria-label="Café Sohala photos">
+    <div class="sg-top">
+      <button id="sg-close" type="button" autofocus aria-label="Close photo">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+      </button>
+    </div>
+    <div id="sg-stage"><img draggable="false" id="sg-full" alt=""></div>
+    <div class="sg-controls">
+      <button id="sg-back" type="button" aria-label="Previous photo">
+        <svg width="18" height="28" viewBox="0 0 18 28" aria-hidden="true"><path d="M15 2 3 14l12 12"/></svg>
+      </button>
+      <button id="sg-forward" type="button" aria-label="Next photo">
+        <svg width="18" height="28" viewBox="0 0 18 28" aria-hidden="true"><path d="M3 2 15 14 3 26"/></svg>
+      </button>
+    </div>
+  </dialog>
+  <noscript><a href="images/gallery/01.webp">View Café Sohala’s entrance</a></noscript>
+</section>
+<script>
+(()=>{
+'use strict';
+// Scope the gallery styles so the menu and the other sections keep their design.
+if(!document.getElementById('sg-styles')){
+ const sheet=document.createElement('style');
+ sheet.id='sg-styles';
+ sheet.textContent=`
+#gallery.sohala-photos {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    scroll-margin-top: 88px;
+    background: #fffaf2;
+    color: #234b39;
+    font-family: "DM Sans", system-ui, sans-serif;
+}
+#gallery.sohala-photos *, #gallery.sohala-photos *::after { box-sizing: border-box; }
+#gallery.sohala-photos [hidden] { display: none !important; }
+#gallery.sohala-photos button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+#gallery.sohala-photos button:focus-visible { outline: 2px dashed currentColor; outline-offset: -4px; }
+#gallery .sg-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+#gallery #sg-heading {
+    margin: 0;
+    padding: clamp(28px, 4vw, 58px) 12px 0;
+    text-align: center;
+    color: #394a36;
+    font-family: "Playfair", "Playfair Display", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(34px, 3.8vw, 56px);
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+#gallery #sg-album {
+    width: min(100%, 1400px);
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    touch-action: pan-y pinch-zoom;
+}
+#gallery #sg-art { display: block; width: 100%; height: 100%; pointer-events: none; }
+#gallery #sg-album button { position: absolute; display: block; }
+/* Keep a keyboard-accessible pause option without a permanent control bar. */
+#gallery #sg-autoplay {
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+#gallery #sg-autoplay:not(:focus-visible) {
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    white-space: nowrap;
+}
+#gallery #sg-autoplay:focus-visible {
+    padding: 10px 16px;
+    background: #fffaf2;
+    color: #234b39;
+}
+#gallery #sg-open { cursor: zoom-in; }
+#gallery #sg-open:focus-visible { outline: 3px solid #b68138; outline-offset: 4px; }
+#gallery #sg-album .sg-photo { touch-action: pan-y pinch-zoom; }
+#gallery #sg-album.sg-drag button { cursor: grabbing; }
+
+body.sohala-photos-open { overflow: hidden; }
+#gallery #sg-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: max(6px, env(safe-area-inset-top)) 0 max(12px, env(safe-area-inset-bottom));
+    border: 0;
+    background: #121b16;
+    color: #fffaf2;
+    overscroll-behavior: contain;
+    overflow: hidden;
+}
+#gallery #sg-lightbox::backdrop { background: #121b16; }
+#gallery #sg-lightbox[open] { display: grid; grid-template-rows: minmax(0,1fr); }
+#gallery #sg-lightbox:not([open]) { display: none; }
+#gallery .sg-top { position: absolute; z-index: 2; top: max(6px,env(safe-area-inset-top)); right: max(8px,env(safe-area-inset-right)); }
+#gallery #sg-lightbox button { display: grid; place-items: center; width: 56px; height: 48px; }
+#gallery #sg-stage {
+    display: grid;
+    grid-template: minmax(0,1fr) / minmax(0,1fr);
+    place-items: center;
+    min-height: 0;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+}
+#gallery #sg-full {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+    display: block;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+#gallery #sg-back, #gallery #sg-forward {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+#gallery #sg-back { left: max(4px, env(safe-area-inset-left)); }
+#gallery #sg-forward { right: max(4px, env(safe-area-inset-right)); }
+#gallery #sg-lightbox button { filter: drop-shadow(0 1px 3px #172216); }
+@media (hover: none) {
+    #gallery .sg-controls button:not(:focus-visible) { visibility: hidden; }
+}
+#gallery #sg-lightbox svg { fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+`;
+ document.head.appendChild(sheet);
+}
+function paperLayout(width) {
+  const w = Math.max(390, Math.min(1400, width));
+  const p = Math.min(385, 278 + (w-390)*.235);
+  const u=p/278, y=76+12*(u-1), h=p;
+  const step=p*1.069;
+  return {w, p, u, y, h, step, cx:w/2, H:y+h+48*u};
+}
+
+function drawGallery(ctx,layout,photos,index,offset){
+  const {w,p,u,y,step,cx,H}=layout;
+  const n=photos.length;
+  function curve(d,col,weight=1) {
+    ctx.beginPath();
+    d.forEach(([x,y,a,b,c,d],i)=>{
+      if(!i)ctx.moveTo(x,y);
+      else if(c!==undefined)ctx.bezierCurveTo(x,y,a,b,c,d);
+      else if(a!==undefined)ctx.quadraticCurveTo(x,y,a,b);
+      else ctx.lineTo(x,y)
+    });
+    ctx.strokeStyle=col;ctx.lineWidth=weight;ctx.stroke();
+  }
+  ctx.save();
+  ctx.lineCap='round';ctx.lineJoin='round';
+  const bg=ctx.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#fffaf2');bg.addColorStop(.77,'#f7efdf');bg.addColorStop(1,'#fffaf2');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,w,H);
+  // Three lengths of fabric in the colours of the courtyard canopy.
+  function ribbon(height,drop,thickness,side,col,shade) {
+    const span=Math.min(w*.53,350),edge=height-drop;
+    ctx.beginPath();ctx.moveTo(cx,height);
+    ctx.bezierCurveTo(cx+side*span*.39,height-2,cx+side*span*.84,edge+drop*.46,cx+side*span,edge);
+    ctx.lineTo(cx+side*span,edge+thickness);
+    ctx.bezierCurveTo(cx+side*span*.86,edge+drop*.49+thickness,cx+side*span*.38,height+thickness*.62,cx,height+4);
+    ctx.closePath();
+    const satin=ctx.createLinearGradient(cx,0,cx+side*span,0);
+    [col,shade,col,shade,col].forEach((c,i)=>satin.addColorStop(i*.25,c));
+    ctx.fillStyle=satin;ctx.fill();
+  }
+  for(const s of [-1,1]){
+    ctx.save();ctx.translate(cx,0);ctx.scale(s,1);ctx.translate(-cx,0);
+    if(w>620){ctx.translate(cx,0);ctx.scale(w/620,1);ctx.translate(-cx,0)}
+    const di=s===-1?1:-1;
+    ribbon(y-3,55+di*2,5,1,'#e48463','#ce5e48');
+    ribbon(y-4,38-di*3,4.5,1,'#f3cb65','#dca135');
+    ribbon(y-3,21+di*4,4,1,'#92c8bd','#69a198');
+    ctx.restore();
+  }
+  function peg(){
+    ctx.save();
+    ctx.translate(135,-17);ctx.rotate(.09);
+    ctx.shadowColor='#42220955';ctx.shadowBlur=3*u;ctx.shadowOffsetX=1.3;ctx.shadowOffsetY=1.3;
+    const wood=ctx.createLinearGradient(0,0,10,0);
+    wood.addColorStop(0,'#967042');wood.addColorStop(.18,'#e6c18f');wood.addColorStop(.65,'#c3945c');wood.addColorStop(.9,'#e5bf8a');wood.addColorStop(1,'#8c6336');
+    ctx.fillStyle=wood;ctx.fillRect(0,0,10,34);
+    ctx.shadowColor='transparent';
+    curve([[2,2],[2.5,10,2,18,1.7,32]],'#f4d09e',.8);
+    curve([[6.5,4],[7.5,21,6,24,6,32]],'#b48755',.6);
+    curve([[-.5,12],[10.5,12]],'#715736',2.4);
+    curve([[-.5,11.4],[10.5,11.4]],'#f9ecd1',.8);
+    ctx.restore();
+  }
+  function card(x,q,k){
+    const item=photos[k];
+    const a=Math.min(1,Math.abs(q));
+    ctx.save();
+    ctx.translate(x,y - Math.min(22, 22*((x-cx)/(w*.50))**2) + a*1.3);
+    ctx.rotate((-.033+Math.min(1,Math.max(-1,q))*.115+a*.022));
+    const scale=u*(1-.071*a);
+    ctx.scale(scale,scale);
+    ctx.translate(-139,0);
+    ctx.fillStyle='#fffdf7';
+    ctx.shadowColor='rgba(71,50,22,.19)';
+    ctx.shadowBlur=18*u;ctx.shadowOffsetX=2*u;ctx.shadowOffsetY=10*u;
+    ctx.fillRect(0,0,278,278);
+    ctx.shadowColor='transparent';
+    ctx.strokeStyle='#b59d743b';ctx.lineWidth=.7;ctx.strokeRect(0,0,278,278);
+    const im=item.img;
+    ctx.fillStyle='#e6dfce';ctx.fillRect(11,11,256,256);
+    if(im && im.width && im.height) {
+      const s=Math.max(256/im.width,256/im.height);
+      ctx.save();ctx.beginPath();ctx.rect(11,11,256,256);ctx.clip();
+      ctx.drawImage(im,139-im.width*s*.5,11+(256-im.height*s)*.4,im.width*s,im.height*s);ctx.restore();
+    }
+    peg();
+    ctx.restore();
+  }
+  const list=[];
+  for(let j=-4;j<=4;j++){
+    const q=j+offset,x=cx+q*step;
+    if(x>-p*.76 && x<w+p*.76)list.push({q,x,k:(index+j+n)%n});
+  }
+  list.sort((a,b)=>Math.abs(b.q)-Math.abs(a.q)).forEach(o=>card(o.x,o.q,o.k));
+  ctx.restore();
+}
+
+const photos=[
+  {"desc":"The path between potted palms leads to the Café Sohala sign.","src":"images/gallery/01.webp","thumb":"images/gallery/thumbs/01.webp"},
+  {"desc":"Red, gold and turquoise ribbons spread out over the courtyard.","src":"images/gallery/03.webp","thumb":"images/gallery/thumbs/03.webp"},
+  {"desc":"A flower-covered swing framed by peacocks.","src":"images/gallery/02.webp","thumb":"images/gallery/thumbs/02.webp"},
+  {"desc":"The birthday entrance with lilac drapes and hanging lamps.","src":"images/gallery/04.webp","thumb":"images/gallery/thumbs/04.webp"},
+  {"desc":"Guests gather on a pink carpet beside the palms.","src":"images/gallery/12.webp","thumb":"images/gallery/thumbs/12.webp"},
+  {"desc":"Three people in white kurtas stand beside the court.","src":"images/gallery/05.webp","thumb":"images/gallery/thumbs/05.webp"},
+  {"desc":"Fabric streamers stretch across the open court in the sun.","src":"images/gallery/09.webp","thumb":"images/gallery/thumbs/09.webp"},
+  {"desc":"White chairs line a floral aisle on a pink carpet.","src":"images/gallery/06.webp","thumb":"images/gallery/thumbs/06.webp"},
+  {"desc":"A first birthday stage framed by pastel balloons.","src":"images/gallery/07.webp","thumb":"images/gallery/thumbs/07.webp"},
+  {"desc":"The courtyard with a lilac arch and lights in the trees.","src":"images/gallery/13.webp","thumb":"images/gallery/thumbs/13.webp"},
+  {"desc":"Pink tables and seating seen from the stage.","src":"images/gallery/10.webp","thumb":"images/gallery/thumbs/10.webp"},
+  {"desc":"Gold stars and balloons mark the aisle between red-topped tables.","src":"images/gallery/14.webp","thumb":"images/gallery/thumbs/14.webp"},
+  {"desc":"Pink tables and rows of white chairs in the courtyard.","src":"images/gallery/11.webp","thumb":"images/gallery/thumbs/11.webp"},
+  {"desc":"Guests gather at tables beneath trees wrapped in lights.","src":"images/gallery/15.webp","thumb":"images/gallery/thumbs/15.webp"},
+  {"desc":"The illuminated green Café Sohala sign beneath string lights.","src":"images/gallery/08.webp","thumb":"images/gallery/thumbs/08.webp"}
+];
+const $=id=>document.getElementById('sg-'+id);
+const album=$('album'), art=$('art'),ctx=art.getContext('2d'), box=$('lightbox');
+if(!ctx || album.dataset.initialized)return;
+album.dataset.initialized='true';
+album.hidden=false;
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let index=0, place, drawScale=1, shift=0, frame=0, waiting=false;
+const count=photos.length;
+
+// Slide every two seconds while the gallery is in view.
+const interval=2000, toggle=$('autoplay');
+let visible=!('IntersectionObserver' in window), ready=false;
+let timer=null, paused=motion.matches, touching=false, hovered=false, keyFocus=false;
+function cancelAuto(){
+  if(timer!==null)clearTimeout(timer);
+  timer=null;
+}
+function scheduleAuto(){
+  cancelAuto();
+  const active=visible && ready && !paused && !touching && !hovered && !keyFocus && !box.open && !document.hidden;
+  $('status').setAttribute('aria-live',active?'off':'polite');
+  if(active)timer=setTimeout(()=>{timer=null;go(1)},interval);
+}
+function setPaused(value){
+  paused=value;
+  toggle.title=value?'Resume slideshow':'Pause slideshow';
+  toggle.setAttribute('aria-label',toggle.title);
+  toggle.textContent=toggle.title;
+  scheduleAuto();
+}
+toggle.onclick=()=>setPaused(!paused);
+if(motion.addEventListener)motion.addEventListener('change',()=>setPaused(motion.matches));
+document.addEventListener('visibilitychange',scheduleAuto);
+window.addEventListener('pagehide',cancelAuto);
+window.addEventListener('pageshow',scheduleAuto);
+album.addEventListener('pointerdown',e=>{
+ if(e.isPrimary){touching=true;cancelAuto()}
+});
+function release(e){
+ if(touching && e.isPrimary){touching=false;scheduleAuto()}
+}
+window.addEventListener('pointerup',release,true);
+window.addEventListener('pointercancel',release,true);
+album.addEventListener('pointermove',e=>{
+ if(e.pointerType==='mouse' && !hovered && !touching && !paused && e.target.closest('.sg-photo')){
+  hovered=true;cancelAuto()
+ }else if(hovered && !e.target.closest('.sg-photo')){
+  hovered=false;scheduleAuto()
+ }
+});
+album.addEventListener('pointerleave',()=>{hovered=false;scheduleAuto()});
+album.addEventListener('focusin',e=>{
+ keyFocus=e.target.matches(':focus-visible') && e.target!==toggle;
+ scheduleAuto()
+});
+album.addEventListener('focusout',()=>{keyFocus=false;scheduleAuto()});
+function paint(){
+  if(!place)return;
+  ctx.setTransform(drawScale,0,0,drawScale,0,0);
+  ctx.imageSmoothingQuality='high';
+  drawGallery(ctx,place,photos,index,shift);
+}
+function repaint(){
+ if(waiting)return;
+ waiting=true;
+ requestAnimationFrame(()=>{waiting=false;paint()});
+}
+function resize(){
+ const width=album.clientWidth;
+ if(!width)return;
+ const l=place=paperLayout(width);
+ const ratio=width/l.w;
+ const dpr=Math.min(2.5,window.devicePixelRatio||1);
+ drawScale=ratio*dpr;
+ const H=l.H*ratio;
+ album.style.height=H+'px';
+ art.width=Math.round(width*dpr);
+ art.height=Math.round(H*dpr);
+ function rect(id,x,y,w,h){
+   const style=$(id).style;
+   style.left=x*ratio+'px';style.top=y*ratio+'px';
+   if(w!==undefined){style.width=w*ratio+'px';style.height=h*ratio+'px'}
+ }
+ const a=l.cx-l.p/2;
+ rect('leftCard',0,l.y,a,l.h);
+ rect('open',a,l.y,l.p,l.h);
+ rect('rightCard',l.cx+l.p/2,l.y,a,l.h);
+ paint();
+}
+function describe(){
+ const photo=photos[index];
+ $('open').setAttribute('aria-label','Open photo — '+photo.desc);
+ $('status').textContent=photo.desc;
+ if(box.open)showPhoto();
+}
+function showPhoto(){
+ const photo=photos[index];
+ $('full').src=photo.src;
+ $('full').alt=photo.desc;
+}
+function stop(){
+ cancelAnimationFrame(frame);frame=0;
+}
+function go(by){
+ stop();
+ scheduleAuto();
+ const start=performance.now();
+ index=(index+by+count)%count;
+ describe();
+ const from=shift+by;
+ if(box.open || motion.matches || Math.abs(from)>1.3 || Math.abs(from)<.002){
+    shift=0;paint();return;
+ }
+ const duration=by===0?180:365;
+ function step(now){
+   const t=Math.max(0,Math.min(1,(now-start)/duration));
+   shift=from*(1-t)**3;
+   paint();
+   if(t<1)frame=requestAnimationFrame(step);else frame=0;
+ }
+ frame=requestAnimationFrame(step);
+}
+function openPhoto(){
+ if(!box.showModal){window.location.href=photos[index].src;return}
+ stop();shift=0;paint();showPhoto();
+ box.showModal();document.body.classList.add('sohala-photos-open');
+ hovered=false;touching=false;scheduleAuto();
+}
+box.addEventListener('close',()=>{
+ document.body.classList.remove('sohala-photos-open');
+ $('open').focus({preventScroll:true});
+ scheduleAuto();
+});
+$('close').onclick=()=>box.close();
+$('open').onclick=openPhoto;
+for(const id of ['leftCard','back'])$(id).onclick=()=>go(-1);
+for(const id of ['rightCard','forward'])$(id).onclick=()=>go(1);
+function galleryKeys(e){
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();go(e.key==='ArrowRight'?1:-1);
+ }
+}
+album.addEventListener('keydown',galleryKeys);
+box.addEventListener('keydown',galleryKeys);
+function swipe(el,preview){
+ let start=null, blockUntil=0;
+ el.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary || e.button!==0 || e.target===toggle)return;
+   if(preview){
+      if(!place)return;
+      const top=album.getBoundingClientRect().top;
+      const vy=(e.clientY-top)*place.w/album.clientWidth;
+      if(vy<place.y-20 || vy>place.y+place.h+15)return;
+   }
+   start={x:e.clientX,y:e.clientY,id:e.pointerId,dx:0,drag:false};
+   blockUntil=0;
+   if(e.target.setPointerCapture)e.target.setPointerCapture(e.pointerId);
+ });
+ el.addEventListener('pointermove',e=>{
+   if(!start||start.id!==e.pointerId)return;
+   const dx=e.clientX-start.x,dy=e.clientY-start.y;
+   if(!start.drag){
+     if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){start=null;return}
+     if(Math.abs(dx)<7||Math.abs(dy)>Math.abs(dx))return;
+     start.drag=true;
+     if(preview){stop();album.classList.add('sg-drag')}
+   }
+   start.dx=dx;
+   if(preview&&!motion.matches){
+     shift=Math.max(-1,Math.min(1,dx/(place.step*album.clientWidth/place.w)));repaint();
+   }
+ });
+ function finish(e){
+   if(!start||e.pointerId!==start.id)return;
+   const gesture=start;start=null;
+   album.classList.remove('sg-drag');
+   if(!gesture.drag)return;
+   blockUntil=performance.now()+420;
+   const dx=e.type==='pointerup'?e.clientX-gesture.x:0;
+   const delta=Math.abs(dx)>Math.min(50,el.clientWidth*.12)?(dx<0?1:-1):0;
+   if(preview||delta)go(delta);
+ }
+ el.addEventListener('pointerup',finish);
+ el.addEventListener('pointercancel',finish);
+ el.addEventListener('lostpointercapture',finish);
+ el.addEventListener('click',e=>{
+    if(e.detail>0&&performance.now()<blockUntil){e.preventDefault();e.stopImmediatePropagation()}
+ },true);
+}
+swipe(album,true);swipe($('stage'),false);
+// Load small previews for the strip. Full-size photos open in the viewer.
+let started=false;
+function loadStrip(){
+ if(started)return;
+ started=true;
+ photos.forEach(photo=>{
+   const img=photo.img=new Image();
+   img.decoding='async';
+   img.onload=()=>{
+     repaint();
+     if(!ready){ready=true;scheduleAuto()}
+   };
+   img.onerror=()=>{
+     img.onerror=null;
+     if(photo.thumb)img.src=photo.src;
+   };
+   img.src=photo.thumb||photo.src;
+ });
+}
+if('IntersectionObserver' in window){
+ const loadObserver=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){
+     loadStrip();
+     loadObserver.disconnect();
+   }
+ },{rootMargin:'450px 0px'});
+ loadObserver.observe(album);
+ const viewObserver=new IntersectionObserver(entries=>{
+   const current=entries[entries.length-1];
+   visible=current.isIntersecting && current.intersectionRatio>=.12;
+   if(visible)loadStrip();
+   scheduleAuto();
+ },{threshold:[0,.12]});
+ viewObserver.observe(album);
+}else loadStrip();
+if(document.fonts)document.fonts.ready.then(repaint);
+if('ResizeObserver' in window){
+ let lastWidth=0;
+ new ResizeObserver(()=>{
+   if(album.clientWidth!==lastWidth){
+     lastWidth=album.clientWidth;
+     resize();
+   }
+ }).observe(album);
+}
+window.addEventListener('resize',resize);
+describe();resize();setPaused(motion.matches);
+})();
+</script>
+<!-- END GALLERY -->
+
+<!-- REVIEWS -->
+<section id="reviews" class="sohala-reviews" aria-labelledby="sr-title" aria-roledescription="carousel">
+  <svg class="sr-leaf sr-left" viewBox="0 0 136 115" width="84" aria-hidden="true" focusable="false">
+    <path d="M1 103Q31 34 126 9M13 80Q22 50 12 21M33 56Q50 32 87 32M66 31Q80 22 85 3M27 64Q50 52 72 56"/>
+    <path d="M16 51Q-1 43 8 15Q22 32 16 51ZM22 65Q16 44 39 18Q43 43 22 65ZM39 51Q41 18 69 8Q67 29 39 51ZM54 38Q77 22 98 36Q78 47 54 38ZM42 57Q58 49 79 62Q49 70 42 57ZM72 28Q94 5 120 10Q99 28 72 28Z"/>
+  </svg>
+  <svg class="sr-leaf sr-right" viewBox="0 0 136 115" width="84" aria-hidden="true" focusable="false">
+    <path d="M1 103Q31 34 126 9M13 80Q22 50 12 21M33 56Q50 32 87 32M66 31Q80 22 85 3M27 64Q50 52 72 56"/>
+    <path d="M16 51Q-1 43 8 15Q22 32 16 51ZM22 65Q16 44 39 18Q43 43 22 65ZM39 51Q41 18 69 8Q67 29 39 51ZM54 38Q77 22 98 36Q78 47 54 38ZM42 57Q58 49 79 62Q49 70 42 57ZM72 28Q94 5 120 10Q99 28 72 28Z"/>
+  </svg>
+  <div class="sr-wrap">
+    <h2 id="sr-title">What Our Guests Say</h2>
+    <p id="sr-help" class="sr-assist">Swipe or use the arrow keys to browse. Tap the review or press Space to pause or resume.</p>
+    <div class="sr-view">
+      <!-- These five examples are fictional. Replace their names, ratings and quotes before publishing. -->
+      <div class="sr-slides" aria-live="off" aria-atomic="true">
+        <figure class="sr-item is-current">
+          <div class="sr-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Such a beautiful place to spend an evening with friends. We came for coffee and ended up playing board games for hours!”</blockquote>
+          <figcaption>Aditi Patil</figcaption>
+        </figure>
+
+        <figure class="sr-item" aria-hidden="true">
+          <div class="sr-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Celebrated my sister’s birthday here. The decorations, food and warm hospitality made the evening truly special.”</blockquote>
+          <figcaption>Rohan Jadhav</figcaption>
+        </figure>
+
+        <figure class="sr-item" aria-hidden="true">
+          <div class="sr-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“The outdoor seating and fairy lights create such a lovely atmosphere. Definitely one of my favourite spots in Baramati.”</blockquote>
+          <figcaption>Sneha Pawar</figcaption>
+        </figure>
+
+        <figure class="sr-item" aria-hidden="true">
+          <div class="sr-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“A game of pickleball followed by cold coffee with friends. That’s my perfect Sunday at Sohala!”</blockquote>
+          <figcaption>Aditya Shinde</figcaption>
+        </figure>
+
+        <figure class="sr-item" aria-hidden="true">
+          <div class="sr-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Loved the peaceful ambience and friendly staff. Every corner is thoughtfully decorated and perfect for photographs.”</blockquote>
+          <figcaption>Prajakta Deshmukh</figcaption>
+        </figure>
+      </div>
+      <button type="button" id="sr-play" aria-describedby="sr-help" aria-label="Pause reviews" hidden></button>
+    </div>
+    <!-- Remove this sample label only after inserting genuine reviews. -->
+    <p class="sr-note">Sample reviews</p>
+  </div>
+</section>
+<script>
+(() => {
+    if (document.getElementById('sohala-review-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'sohala-review-styles';
+    style.textContent = `
+#reviews.sohala-reviews {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(50px, 6vw, 86px) 0;
+    background: #fcf4e7;
+    color: #394a36;
+    text-align: center;
+    scroll-margin-top: 88px;
+}
+#reviews .sr-wrap {
+    width: min(100%, 820px);
+    margin: auto;
+    padding: 0 clamp(20px, 5vw, 48px);
+    box-sizing: border-box;
+}
+#reviews #sr-title {
+    color: #394a36;
+    font: 400 clamp(27px, 7.9vw, 48px)/1.25 "Playfair", "Playfair Display", Georgia, serif;
+    letter-spacing: -0.55px;
+    margin: 0 0 clamp(23px, 3vw, 30px);
+    text-wrap: balance;
+}
+#reviews .sr-leaf {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    width: clamp(76px, 12vw, 165px);
+    color: #aa8d58;
+    opacity: .35;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+#reviews .sr-left { left: -12px; top: -9px; }
+#reviews .sr-right { right: -12px; bottom: -9px; transform: rotate(180deg); }
+#reviews .sr-view {
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+}
+#reviews .sr-slides {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+}
+#reviews .sr-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    grid-area: 1 / 1;
+    margin: 0;
+    padding: 0;
+    visibility: hidden;
+}
+#reviews .sr-item.is-current, #reviews .sr-item.is-leaving { visibility: visible; }
+#reviews .sr-stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b68a3e;
+    font: 400 19px/1.2 Georgia, serif;
+    letter-spacing: 4px;
+    white-space: nowrap;
+}
+#reviews .sr-stars::before, #reviews .sr-stars::after {
+    content: "";
+    width: clamp(28px, 6vw, 52px);
+    height: 1px;
+    background: #ceae78;
+}
+#reviews .sr-stars::before { margin-right: 15px; }
+#reviews .sr-stars::after { margin-left: 11px; }
+#reviews .sr-item blockquote {
+    flex: 1;
+    display: grid;
+    align-content: center;
+    width: 100%;
+    max-width: 630px;
+    margin: 17px auto 18px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: 400 clamp(16px, 1.55vw, 20px)/1.75 "DM Sans", system-ui, sans-serif;
+    color: #574e43;
+    text-align: center;
+    text-wrap: balance;
+}
+#reviews .sr-item figcaption {
+    font: italic 400 clamp(21px, 2.1vw, 26px)/1.45 "Playfair", "Playfair Display", Georgia, serif;
+    color: #415c43;
+}
+#reviews .sr-note {
+    margin: 10px 0 0;
+    color: #776448;
+    font: 500 11px/1.5 "DM Sans", system-ui, sans-serif;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+#reviews #sr-play {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    color: #394a36;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    -webkit-tap-highlight-color: transparent;
+}
+#reviews #sr-play:active { cursor: grabbing; }
+#reviews #sr-play:focus-visible { outline: 1px dashed #526b55; outline-offset: -2px; }
+#reviews .sr-assist {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+`;
+    document.head.appendChild(style);
+})();
+(() => {
+    'use strict';
+    const section = document.getElementById('reviews');
+    if (!section || section.dataset.reviewsReady) return;
+    const slides = Array.from(section.querySelectorAll('.sr-item'));
+    const play = section.querySelector('#sr-play');
+    const track = section.querySelector('.sr-slides');
+    if (slides.length < 2 || !play || !track) return;
+    section.dataset.reviewsReady = 'true';
+
+    const delay = 3000;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let paused = reduced.matches;
+    let onscreen = !('IntersectionObserver' in window);
+    let timer = null;
+    let drag = null;
+    let blockClicksUntil = 0;
+    let animations = [];
+    let transitionId = 0;
+
+    function schedule() {
+        clearTimeout(timer);
+        timer = null;
+        const running = onscreen && !paused && !document.hidden && !drag;
+        track.setAttribute('aria-live', running ? 'off' : 'polite');
+        play.setAttribute('aria-label', paused ? 'Resume reviews' : 'Pause reviews');
+        play.title = paused ? 'Resume reviews' : 'Pause reviews';
+        if (running) timer = setTimeout(() => move(1), delay);
+    }
+
+    function stopTransition() {
+        transitionId++;
+        animations.forEach(animation => animation.cancel());
+        animations = [];
+        slides.forEach(slide => slide.classList.remove('is-leaving'));
+    }
+
+    function move(direction) {
+        stopTransition();
+        const outgoing = slides[current];
+        current = (current + direction + slides.length) % slides.length;
+        const incoming = slides[current];
+        outgoing.classList.remove('is-current');
+        outgoing.setAttribute('aria-hidden', 'true');
+        incoming.classList.add('is-current');
+        incoming.removeAttribute('aria-hidden');
+        if (!reduced.matches && typeof incoming.animate === 'function') {
+            const id = transitionId;
+            outgoing.classList.add('is-leaving');
+            const timing = { duration: 530, easing: 'cubic-bezier(.22,.66,.27,1)', fill: 'both' };
+            const centre = { transform: 'translateX(0)', opacity: 1 };
+            const outside = side => ({ transform: 'translateX(' + (side * 104) + '%)', opacity: 0 });
+            animations = [
+                outgoing.animate([centre, outside(-direction)], timing),
+                incoming.animate([outside(direction), centre], timing)
+            ];
+            animations[1].onfinish = () => {
+                if (id === transitionId) stopTransition();
+            };
+        }
+        schedule();
+    }
+
+    play.hidden = false;
+    play.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        blockClicksUntil = 0;
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        if (play.setPointerCapture) play.setPointerCapture(event.pointerId);
+        schedule();
+    });
+    function finish(event) {
+        if (!drag || drag.id !== event.pointerId) return;
+        const dx = event.clientX - drag.x;
+        const dy = event.clientY - drag.y;
+        drag = null;
+        if (event.type !== 'pointerup' || Math.max(Math.abs(dx), Math.abs(dy)) > 9) {
+            blockClicksUntil = performance.now() + 450;
+        }
+        if (event.type === 'pointerup' && Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            move(dx < 0 ? 1 : -1);
+        } else {
+            schedule();
+        }
+    }
+    ['pointerup','pointercancel','lostpointercapture'].forEach(type => play.addEventListener(type, finish));
+    play.addEventListener('click', event => {
+        if (event.detail && performance.now() < blockClicksUntil) return;
+        paused = !paused;
+        schedule();
+    });
+    play.addEventListener('keydown', event => {
+        if (event.altKey || event.metaKey || event.ctrlKey) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        move(event.key === 'ArrowRight' ? 1 : -1);
+    });
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            const entry = entries[entries.length - 1];
+            onscreen = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+            schedule();
+        }, { threshold: [0, 0.15] });
+        observer.observe(section);
+    }
+    if (reduced.addEventListener) reduced.addEventListener('change', () => {
+        if (reduced.matches) { paused = true; stopTransition(); }
+        schedule();
+    });
+    document.addEventListener('visibilitychange', schedule);
+    window.addEventListener('pagehide', () => clearTimeout(timer));
+    window.addEventListener('pageshow', schedule);
+    schedule();
+})();
+</script>
+<!-- END REVIEWS -->
+
+<!-- FIND US -->
+<script>
+(() => {
+    if (document.getElementById('sohala-find-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'sohala-find-styles';
+    style.textContent = `
+#find-us {
+    --sf-ink: #394a36;
+    --sf-green: #526b55;
+    --sf-gold: #c5a477;
+    width: 100%;
+    margin: 0;
+    padding: clamp(42px, 7.5vw, 100px) clamp(22px, 6vw, 90px);
+    scroll-margin-top: 88px;
+    background: #fffaf2;
+    color: #574e43;
+    font-family: "DM Sans", system-ui, sans-serif;
+    box-sizing: border-box;
+}
+#find-us *, #find-us *::before { box-sizing: border-box; }
+#find-us .sf-layout {
+    max-width: 1140px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    grid-template-areas: "map title" "map details";
+    gap: 26px clamp(40px, 7vw, 96px);
+    text-align: center;
+}
+#find-us #sf-title {
+    grid-area: title;
+    align-self: end;
+    color: var(--sf-ink);
+    font: 400 clamp(36px, 3.8vw, 54px)/1.2 "Playfair", "Playfair Display", Georgia, serif;
+    letter-spacing: -0.6px;
+    margin: 0;
+}
+#find-us .sf-map {
+    grid-area: map;
+    position: relative;
+    min-width: 0;
+    min-height: 390px;
+    margin: 0 0 14px 14px;
+    isolation: isolate;
+}
+#find-us .sf-map::before {
+    content: "";
+    position: absolute;
+    inset: 14px 14px -14px -14px;
+    border: 1px solid var(--sf-gold);
+    pointer-events: none;
+    z-index: -1;
+}
+#find-us .sf-map iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    transform: none;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #f3ecdf;
+    box-shadow: 0 12px 26px rgba(75,54,20,.11);
+}
+#find-us .sf-details {
+    grid-area: details;
+    align-self: start;
+    justify-self: center;
+    width: min(100%, 360px);
+    text-align: center;
+}
+#find-us .sf-hours { margin: 0; color: var(--sf-ink); }
+#find-us .sf-open {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    color: var(--sf-green);
+    font: 600 12px/1.5 "DM Sans", system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2.2px;
+}
+#find-us .sf-open::before, #find-us .sf-open::after {
+    content: "";
+    width: 35px;
+    height: 1px;
+    background: var(--sf-gold);
+}
+#find-us .sf-time {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: .36em;
+    margin-top: 5px;
+    font: 400 clamp(32px, 3vw, 38px)/1.24 "Playfair", "Playfair Display", Georgia, serif;
+    font-variant-numeric: lining-nums;
+}
+#find-us .sf-time time { white-space: nowrap; }
+#find-us .sf-time time span { font-size: .66em; }
+#find-us .sf-dash { font-size: .86em; }
+#find-us .sf-place {
+    margin: 17px 0 23px;
+    font: 400 clamp(15px, 1.25vw, 17px)/1.6 "DM Sans", system-ui, sans-serif;
+    color: #574e43;
+}
+#find-us .sf-place a { color: inherit; text-decoration: none; }
+#find-us .sf-place span { display: block; }
+#find-us svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+#find-us .sf-route {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 51px;
+    padding: 13px 16px;
+    border-radius: 5px;
+    color: #fffaf2;
+    background: var(--sf-green);
+    text-decoration: none;
+    font: 500 16px/1.4 "DM Sans", system-ui, sans-serif;
+    letter-spacing: .2px;
+}
+#find-us .sf-contact {
+    margin: 10px auto 0;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 5px;
+    color: #3e5845;
+}
+#find-us .sf-contact a {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    color: inherit;
+    font: 500 clamp(13px,3.9vw,15px)/1.4 "DM Sans", system-ui, sans-serif;
+    text-decoration: none;
+}
+#find-us .sf-contact::before {
+    content: "";
+    width: 1px;
+    height: 17px;
+    background: var(--sf-gold);
+    order: 1;
+}
+#find-us .sf-contact a:last-child { order: 2; }
+#find-us a:focus-visible, #find-us iframe:focus-visible {
+    outline: 2px solid var(--sf-ink);
+    outline-offset: 4px;
+}
+@media (hover: hover) {
+    #find-us .sf-route:hover { background: var(--sf-ink); }
+    #find-us .sf-place a:hover, #find-us .sf-contact a:hover span {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+}
+@media (max-width: 335px) {
+    #find-us .sf-contact::before { display: none; }
+    #find-us .sf-contact a { gap: 5px; }
+}
+
+@media (max-width: 860px) {
+    #find-us .sf-layout {
+        max-width: 560px;
+        grid-template-columns: minmax(0,1fr);
+        grid-template-areas: "title" "map" "details";
+        gap: 28px;
+    }
+    #find-us #sf-title { text-align: center; font-size: clamp(34px, 7vw, 42px); }
+    #find-us .sf-map { min-height: 0; height: clamp(240px, 68vw, 330px); margin: 0 0 10px 10px; }
+    #find-us .sf-map::before { inset: 10px 10px -10px -10px; }
+}
+`;
+    document.head.appendChild(style);
+})();
+</script>
+<section id="find-us" aria-labelledby="sf-title">
+  <div class="sf-layout">
+    <h2 id="sf-title">Find Us</h2>
+
+    <div class="sf-map">
+      <iframe
+        title="Google Maps location of Café Sohala, Baramati"
+        data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3790.875888798693!2d74.595506!3d18.1696304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc39f6259b51bfb%3A0x923bc77a44a9f0b6!2sCafe%20Sohala%20The%20Celebration%20Space!5e0!3m2!1sen!2sin!4v1798312984655!5m2!1sen!2sin"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+
+    <div class="sf-details">
+      <p class="sf-hours">
+        <span class="sf-open">Open daily</span>
+        <span class="sf-time">
+          <time datetime="09:00">9 <span>AM</span></time>
+          <span class="sf-dash">–</span>
+          <time datetime="23:00">11 <span>PM</span></time>
+        </span>
+      </p>
+
+      <address class="sf-place">
+        <a href="https://share.google/nSOSivn3uPMTrDmDi"
+           target="_blank" rel="noopener noreferrer" title="View Café Sohala on Google">
+          <span>Opposite Jayshree Garden</span>
+          <span>Behind Amardeep Hotel</span>
+          <span>MSEB Colony, Bhigwan Road</span>
+          <span>Baramati, Maharashtra 413102</span>
+        </a>
+      </address>
+
+      <a class="sf-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=18.1696304%2C74.595506"
+         target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-8 18-2.5-7.5L3 11Z"/></svg>
+        Get Directions
+      </a>
+
+      <div class="sf-contact">
+        <a href="tel:+919270190290" aria-label="Call Café Sohala on +91 92701 90290">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 3H4.7c-1.2 0-2.2 1.1-2 2.4C4 13.8 10.2 20 18.6 21.3c1.3.2 2.4-.8 2.4-2v-2.8a2 2 0 0 0-1.6-2l-3.1-.7a2 2 0 0 0-2 .7l-1.2 1.4a15.5 15.5 0 0 1-5-5l1.4-1.2a2 2 0 0 0 .7-2l-.7-3.1A2 2 0 0 0 7.5 3Z"/>
+          </svg>
+          <span>+91 92701 90290</span>
+        </a>
+        <a href="https://www.instagram.com/cafe_sohala" target="_blank"
+           rel="noopener noreferrer" aria-label="Visit Café Sohala on Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25"/>
+            <circle cx="12" cy="12" r="4.3"/>
+            <circle cx="17.45" cy="6.65" r="1.15" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>@cafe_sohala</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+// Wait for the responsive layout before loading the Google map.
+(() => {
+    const frame = document.querySelector('#find-us .sf-map iframe[data-map-src]');
+    if (!frame || frame.dataset.sized) return;
+    frame.dataset.sized = 'true';
+    const container = frame.parentElement;
+    let lastWidth = 0;
+    let lastHeight = 0;
+    let lastScale = 0;
+    let pending;
+    let nearby = !('IntersectionObserver' in window);
+
+    function fitMap() {
+        clearTimeout(pending);
+        if (!nearby || document.hidden) return;
+
+        pending = setTimeout(() => {
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            const scale = window.devicePixelRatio || 1;
+            if (!width || !height || !nearby || document.hidden) return;
+            // Keep the visitor's zoom and position during minor browser changes.
+            if (lastScale === scale && Math.abs(width - lastWidth) < 8 &&
+                Math.abs(height - lastHeight) < 8) return;
+            lastWidth = width;
+            lastHeight = height;
+            lastScale = scale;
+            frame.width = width;
+            frame.height = height;
+            frame.src = frame.dataset.mapSrc;
+        }, 180);
+    }
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+            nearby = entries[entries.length - 1].isIntersecting;
+            fitMap();
+        }, { rootMargin: '320px 0px' }).observe(container);
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(fitMap).observe(container);
+    window.addEventListener('resize', fitMap);
+    document.addEventListener('visibilitychange', fitMap);
+    fitMap();
+})();
+</script>
+<!-- END FIND US -->
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- CUSTOM JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+
+
+    <!-- AUTOMATICALLY CLOSE MOBILE MENU -->
+
+    <script>
+
+        const navbarMenu = document.getElementById("navbarMenu");
+
+        const navigationLinks = document.querySelectorAll(
+            ".navbar-nav .nav-link, .navbar-brand"
+        );
+
+        navigationLinks.forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                if (navbarMenu.classList.contains("show")) {
+
+                    const menu =
+                        bootstrap.Collapse.getOrCreateInstance(
+                            navbarMenu,
+                            { toggle: false }
+                        );
+
+                    menu.hide();
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+
+<!-- SOHALA EVENT ENQUIRY -->
+<dialog id="sohala-enquiry" aria-labelledby="se-title">
+  <div class="se-shell">
+    <div class="se-header">
+      <div>
+        <h2 id="se-title">Plan Your Event</h2>
+      </div>
+      <button type="button" class="se-x" aria-label="Close enquiry form" autofocus>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <form id="se-form" method="dialog" novalidate>
+      <div class="se-scroll">
+        <p class="se-note"><span class="se-star">*</span> Required fields</p>
+        <div class="se-pair se-main-fields">
+          <label>Name <span class="se-star">*</span>
+            <input id="se-name" name="fullName" type="text" placeholder="Your full name" autocomplete="name" maxlength="100" required>
+          </label>
+          <label>Phone <span class="se-star">*</span>
+            <input id="se-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="10-digit phone number" required>
+          </label>
+          <label>Type of event <span class="se-star">*</span>
+            <select id="se-type" name="eventType" required>
+              <option value="">Select an event</option>
+              <option>Birthday party</option>
+              <option>Wedding</option>
+              <option>Corporate event</option>
+              <option>Garba night</option>
+              <option>Freshers’ party</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Event details <span class="se-star">*</span>
+            <input id="se-details" name="eventDetails" type="text" placeholder="E.g. Anaya’s first birthday" maxlength="180" required>
+          </label>
+        </div>
+
+        <div class="se-guests">
+          <label for="se-range">How many guests are you expecting? <span class="se-star">*</span></label>
+          <!-- Sample limits from the reference. Update these when the owner confirms capacity. -->
+          <div class="se-slider">
+            <span id="se-min">50</span>
+            <input id="se-range" type="range" min="50" max="1200" step="1" value="50">
+            <span id="se-max">1,200</span>
+          </div>
+          <div class="se-counter">
+            <input id="se-count" type="number" name="guests" value="50" step="1" inputmode="numeric" required aria-label="Exact guest count">
+            <label for="se-count">guests</label>
+          </div>
+        </div>
+
+        <div class="se-pair se-dates">
+          <fieldset>
+            <legend>Event dates</legend>
+            <div class="se-pair se-dates-in">
+              <label>From date <span class="se-star">*</span>
+                <input id="se-from" type="date" name="fromDate" required>
+              </label>
+              <label>To date <span class="se-star">*</span>
+                <input id="se-to" type="date" name="toDate" required>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Alternate dates <span class="se-aside">(optional)</span></legend>
+            <div class="se-pair se-dates-in">
+              <label>Alternate from
+                <input id="se-alt-from" type="date" name="alternateFrom">
+              </label>
+              <label>Alternate to
+                <input id="se-alt-to" type="date" name="alternateTo">
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <fieldset class="se-times">
+          <legend>Choose a time slot <span class="se-aside">(IST)</span></legend>
+          <div class="se-pair se-times-in">
+            <label>From time <span class="se-star">*</span>
+              <input id="se-time" name="startTime" type="time" required>
+            </label>
+            <label>To time <span class="se-star">*</span>
+              <input id="se-end" name="endTime" type="time" required>
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="se-message">Message <span class="se-aside">(optional)</span>
+          <textarea id="se-message" name="message" rows="3" maxlength="1500" placeholder="Any other details or questions?"></textarea>
+        </label>
+      </div>
+      <div class="se-actions">
+        <p>No details will be sent.</p>
+        <button type="submit" class="se-primary">Review Enquiry
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </form>
+
+    <div id="se-review" hidden>
+      <div class="se-scroll">
+        <p class="se-info" tabindex="-1">Preview only. Your enquiry has not been sent to the café.</p>
+        <dl id="se-summary"></dl>
+      </div>
+      <div class="se-actions">
+        <button type="button" class="se-edit">Edit details</button>
+        <button type="button" class="se-primary se-done">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script>
+(() => {
+    if (document.getElementById("sohala-enquiry-styles")) return;
+    const style = document.createElement("style");
+    style.id = "sohala-enquiry-styles";
+    style.textContent = `
+html:has(#sohala-enquiry[open]), body:has(#sohala-enquiry[open]) { overflow: hidden; }
+#sohala-enquiry {
+    --se-ink: #284731;
+    --se-sage: #526b55;
+    --se-border: #d8d3c5;
+    --se-red: #a22f20;
+    --se-pad: clamp(18px, 3.3vw, 36px);
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    background: #fffaf2;
+    color: #3b443b;
+    border: 0;
+    border-radius: 12px;
+    width: min(910px, calc(100% - 36px));
+    max-width: none;
+    max-height: 94vh;
+    max-height: 94dvh;
+    overflow: hidden;
+    box-shadow: 0 20px 75px #151b1540;
+    font: 400 16px/1.45 "DM Sans", system-ui, sans-serif;
+    text-align: left;
+    color-scheme: light;
+}
+#sohala-enquiry:not([open]), #sohala-enquiry [hidden] { display: none !important; }
+#sohala-enquiry::backdrop { background: rgba(18,29,21,.56); }
+#sohala-enquiry * { box-sizing: border-box; }
+#sohala-enquiry :is(p,h2,fieldset,legend,form,dl,dd,dt,label) { padding: 0; margin: 0; }
+#sohala-enquiry .se-shell {
+    display: flex;
+    flex-direction: column;
+    max-height: 94vh;
+    max-height: 94dvh;
+    min-height: 0;
+}
+#sohala-enquiry .se-header, #sohala-enquiry .se-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px var(--se-pad);
+    flex-shrink: 0;
+}
+#sohala-enquiry .se-header { border-bottom: 1px solid #dfd4be; }
+#sohala-enquiry .se-brand {
+    color: var(--se-sage);
+    font: 600 11px/1.4 "DM Sans", system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2.1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 3px;
+}
+#sohala-enquiry .se-brand::after { content: ""; height: 1px; width: 33px; background: #c4a06b; }
+#sohala-enquiry #se-title {
+    color: var(--se-ink);
+    font: 400 clamp(27px, 3vw, 35px)/1.24 "Playfair", "Playfair Display", Georgia, serif;
+    text-transform: none;
+    letter-spacing: -.5px;
+}
+#sohala-enquiry #se-form, #sohala-enquiry #se-review {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+#sohala-enquiry .se-scroll {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 15px var(--se-pad) 22px;
+    scroll-padding-block: 22px;
+    scrollbar-width: thin;
+    scrollbar-color: #c5cbbb transparent;
+}
+#sohala-enquiry .se-note, #sohala-enquiry .se-actions p, #sohala-enquiry .se-aside {
+    font: 400 13px/1.45 "DM Sans", system-ui, sans-serif;
+    color: #66645b;
+    letter-spacing: normal;
+}
+#sohala-enquiry .se-note { margin-bottom: 13px; }
+#sohala-enquiry .se-star { color: var(--se-red); }
+#sohala-enquiry .se-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 17px 22px;
+    min-width: 0;
+}
+#sohala-enquiry label {
+    display: block;
+    min-width: 0;
+    font: 600 14px/1.42 "DM Sans", system-ui, sans-serif;
+    color: #354435;
+}
+#sohala-enquiry :is(input:not([type="range"]),select,textarea) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 46px;
+    margin: 6px 0 0;
+    padding: 9px 12px;
+    border: 1px solid var(--se-border);
+    border-radius: 6px;
+    color: #303931;
+    background-color: #fffefa;
+    font: 400 16px/1.4 "DM Sans", system-ui, sans-serif;
+    letter-spacing: normal;
+    box-shadow: 0 1px 2px #42361108;
+}
+#sohala-enquiry input::-webkit-date-and-time-value { text-align: left; }
+#sohala-enquiry :is(input,textarea)::placeholder { color: #73766e; opacity: 1; }
+#sohala-enquiry select:invalid { color: #666e65; }
+#sohala-enquiry :is(input,button,select,textarea):focus-visible,
+#sohala-enquiry :is(input:not([type="range"]),textarea,select):focus {
+    outline: 2px solid var(--se-sage);
+    outline-offset: 2px;
+}
+#sohala-enquiry .se-guests { margin: 20px 0 18px; }
+#sohala-enquiry .se-slider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #67645d;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+#sohala-enquiry #se-range {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    background: transparent;
+    accent-color: var(--se-sage);
+}
+#sohala-enquiry .se-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+#sohala-enquiry .se-counter label { color: var(--se-ink); font-size: 16px; }
+#sohala-enquiry .se-counter #se-count {
+    width: 65px;
+    height: 36px;
+    padding: 1px 3px;
+    margin: 0;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--se-ink);
+    appearance: textfield;
+}
+#sohala-enquiry #se-count::-webkit-inner-spin-button,
+#sohala-enquiry #se-count::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+#sohala-enquiry fieldset { border: none; min-width: 0; }
+#sohala-enquiry legend {
+    display: block;
+    float: none;
+    width: 100%;
+    color: var(--se-ink);
+    font: 400 20px/1.35 "Playfair", "Playfair Display", Georgia, serif;
+    margin-bottom: 10px;
+}
+#sohala-enquiry .se-dates-in, #sohala-enquiry .se-times-in { column-gap: 12px; }
+#sohala-enquiry :is(.se-dates,.se-times) { border-top: 1px solid #e6ddcc; padding-top: 14px; }
+#sohala-enquiry .se-times { margin-top: 19px; border-top: none; padding-top: 0; }
+#sohala-enquiry .se-times-in { column-gap: 22px; }
+#sohala-enquiry .se-message { margin-top: 18px; }
+#sohala-enquiry textarea { height: auto; min-height: 82px; resize: vertical; }
+#sohala-enquiry .se-actions {
+    border-top: 1px solid #e1d8c7;
+    padding-block: 13px;
+}
+#sohala-enquiry button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: auto;
+    min-width: 44px;
+    min-height: 46px;
+    padding: 11px 23px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--se-sage);
+    box-shadow: none;
+    cursor: pointer;
+    text-transform: none;
+    font: 500 16px/1.4 "DM Sans", system-ui, sans-serif;
+}
+#sohala-enquiry .se-x { padding: 0; width: 44px; margin-right: -9px; flex-shrink: 0; }
+#sohala-enquiry .se-primary { background: var(--se-sage); color: #fffaf2; }
+#sohala-enquiry .se-edit { border-color: var(--se-sage); }
+#sohala-enquiry .se-done { min-width: 120px; }
+#sohala-enquiry button:hover { background: #e8ebdf; }
+#sohala-enquiry button.se-primary:hover { background: #384e3c; }
+#sohala-enquiry .se-error { display: block; margin-top: 6px; font: 400 13px/1.45 "DM Sans", sans-serif; color: var(--se-red); }
+#sohala-enquiry [aria-invalid="true"]:is(input,select,textarea) { border-color: var(--se-red); }
+#sohala-enquiry .se-guests .se-error { text-align: center; }
+#sohala-enquiry .se-info { color: #475949; margin-bottom: 8px; font-size: 15px; outline: none; }
+#sohala-enquiry #se-summary > div { padding: 13px 0; border-bottom: 1px solid #e1d8c7; display: grid; grid-template-columns: minmax(110px,28%) minmax(0,1fr); gap: 5px 16px; }
+#sohala-enquiry #se-summary > div:last-child { border: 0; }
+#sohala-enquiry dt { color: #4d6451; font-size: 14px; font-weight: 600; }
+#sohala-enquiry dd { overflow-wrap: anywhere; white-space: pre-wrap; }
+@media(max-width: 850px) {
+    #sohala-enquiry .se-dates { grid-template-columns: 1fr; }
+    #sohala-enquiry .se-times-in { column-gap: 12px; }
+}
+@media(max-width: 600px) {
+    #sohala-enquiry { width: 100%; max-height: 100vh; max-height: 100dvh; border-radius: 0; }
+    #sohala-enquiry .se-shell { max-height: 100vh; max-height: 100dvh; }
+    #sohala-enquiry .se-header { padding-block: max(13px, env(safe-area-inset-top)) 13px; }
+    #sohala-enquiry .se-main-fields { grid-template-columns: 1fr; gap: 15px; }
+    #sohala-enquiry .se-actions { padding-block: 10px max(10px,env(safe-area-inset-bottom)); }
+    #sohala-enquiry #se-form .se-actions { flex-direction: column-reverse; gap: 5px; }
+    #sohala-enquiry .se-actions p { font-size: 12px; }
+    #sohala-enquiry .se-actions button { flex: 1; padding-inline: 10px; }
+    #sohala-enquiry #se-form .se-primary { width: 100%; flex: auto; }
+    #sohala-enquiry .se-dates-in input, #sohala-enquiry .se-times-in input { padding-inline: 8px; }
+    #sohala-enquiry #se-summary > div { grid-template-columns: 1fr; }
+}
+@media(max-width: 375px) {
+    #sohala-enquiry .se-dates-in { grid-template-columns: 1fr; gap: 12px; }
+}
+@media(max-width: 345px) {
+    #sohala-enquiry .se-times-in { grid-template-columns: 1fr; gap: 12px; }
+}
+@media(max-height: 480px) {
+    #sohala-enquiry .se-header, #sohala-enquiry .se-actions { padding-block: 5px; }
+    #sohala-enquiry .se-header .se-brand, #sohala-enquiry .se-actions p { display: none; }
+    #sohala-enquiry #se-title { font-size: 24px; }
+}
+`;
+    document.head.appendChild(style);
+    const dialog = document.getElementById('sohala-enquiry');
+    const get = id => dialog.querySelector('#se-' + id);
+    const form = get('form');
+    const review = get('review');
+    const slider = get('range');
+    const count = get('count');
+    const fields = ['name', 'phone', 'type', 'details', 'count', 'from', 'to',
+                    'alt-from', 'alt-to', 'time', 'end', 'message'];
+    const values = () => Object.fromEntries(fields.map(id => [id, get(id).value.trim()]));
+    let opener;
+
+    // Use the venue's local date even when a visitor is in another time zone.
+    function venueNow() {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit',
+            day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        }).formatToParts(new Date());
+        const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
+        return { date: p.year + '-' + p.month + '-' + p.day, time: p.hour + ':' + p.minute };
+    }
+
+    function check(v, now, min, max) {
+        const errors = {};
+        if (!v.name) errors.name = 'Enter your name.';
+        const phone = v.phone.replace(/[\s().-]/g, '');
+        if (!/^(?:\+91|91|0)?[1-9]\d{9}$/.test(phone))
+            errors.phone = 'Enter a 10-digit Indian number, with or without +91.';
+        if (!v.type) errors.type = 'Choose the type of event.';
+        if (!v.details) errors.details = 'Add a short description of the event.';
+        const guests = Number(v.count);
+        if (!Number.isInteger(guests) || guests < min || guests > max)
+            errors.count = 'Enter a whole number from ' + min + ' to ' + max + '.';
+
+        const ranges = [['from', 'to'], ['alt-from', 'alt-to']];
+        for (const [start, end] of ranges) {
+            const first = v[start], last = v[end];
+            if (start === 'alt-from' && !first && !last) continue;
+            if (!first) errors[start] = 'Choose a start date.';
+            else if (first < now.date) errors[start] = 'Choose today or a later date.';
+            if (!last) errors[end] = 'Choose an end date.';
+            else if (first && last < first) errors[end] = 'End date must be on or after the start date.';
+        }
+        if (!v.time) errors.time = 'Choose a start time.';
+        else if (ranges.some(([start]) => v[start] === now.date) && v.time <= now.time)
+            errors.time = 'Choose a later start time for today.';
+        if (!v.end) errors.end = 'Choose an end time.';
+        else if (v.time && v.end <= v.time && ranges.some(([a,b]) => v[a] && v[a] === v[b]))
+            errors.end = 'For a single-day event, end time must be after start time.';
+        return errors;
+    }
+
+    function setLimits() {
+        const today = venueNow().date;
+        for (const prefix of ['', 'alt-']) {
+            get(prefix + 'from').min = today;
+            get(prefix + 'to').min = get(prefix + 'from').value || today;
+        }
+    }
+
+    function removeError(input) {
+        dialog.querySelector('#' + input.id + '-error')?.remove();
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+    }
+    function showError(input, text) {
+        const error = document.createElement('span');
+        error.className = 'se-error';
+        error.textContent = text;
+        error.id = input.id + '-error';
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', error.id);
+        if (input === count) input.closest('.se-guests').append(error);
+        else input.after(error);
+    }
+
+    for (const key of fields) {
+        const input = get(key);
+        input.addEventListener('input', () => removeError(input));
+    }
+    for (const prefix of ['', 'alt-']) {
+        const start = get(prefix + 'from'), end = get(prefix + 'to');
+        let previous = start.value;
+        start.addEventListener('change', () => {
+            if (!end.value || end.value === previous) end.value = start.value;
+            previous = start.value;
+            end.min = start.value || venueNow().date;
+            removeError(start);
+            removeError(end);
+        });
+    }
+    count.min = slider.min;
+    count.max = slider.max;
+    get('min').textContent = Number(slider.min).toLocaleString('en-IN');
+    get('max').textContent = Number(slider.max).toLocaleString('en-IN');
+    function updateSlider() {
+        slider.setAttribute('aria-valuetext', slider.value + ' guests');
+    }
+    slider.addEventListener('input', () => {
+        count.value = slider.value;
+        updateSlider();
+        removeError(count);
+    });
+    count.addEventListener('input', () => {
+        if (count.validity.valid) {
+            slider.value = count.value;
+            updateSlider();
+        }
+    });
+    updateSlider();
+
+    function dateLabel(iso) {
+        return new Intl.DateTimeFormat('en-IN', {
+            day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
+        }).format(new Date(iso + 'T00:00:00Z'));
+    }
+    function dates(first, last) {
+        return first === last ? dateLabel(first) : dateLabel(first) + ' – ' + dateLabel(last);
+    }
+    function timeLabel(time) {
+        const [hour, minute] = time.split(':');
+        return (Number(hour) % 12 || 12) + ':' + minute + (Number(hour) >= 12 ? ' PM' : ' AM');
+    }
+
+    function edit() {
+        get('title').textContent = 'Plan Your Event';
+        review.hidden = true;
+        form.hidden = false;
+        setLimits();
+    }
+
+    // Local preview only. No endpoint, browser storage or external messaging.
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        setLimits();
+        const v = values();
+        const errors = check(v, venueNow(), Number(slider.min), Number(slider.max));
+        for (const id of fields) {
+            const input = get(id);
+            removeError(input);
+            if (input.validity.badInput) errors[id] = 'Enter a complete value.';
+            if (errors[id]) showError(input, errors[id]);
+        }
+        const first = fields.find(id => errors[id]);
+        if (first) {
+            const field = get(first);
+            field.focus({preventScroll:true});
+            field.scrollIntoView({block:'center', behavior:'instant'});
+            return;
+        }
+        const rows = [
+            ['Name', v.name], ['Phone', v.phone], ['Type of event', v.type],
+            ['Event details', v.details], ['Guests', Number(v.count).toLocaleString('en-IN')],
+            ['Event dates', dates(v.from, v.to)]
+        ];
+        if (v['alt-from']) rows.push(['Alternate dates', dates(v['alt-from'], v['alt-to'])]);
+        rows.push(['Time slot', timeLabel(v.time) + ' – ' + timeLabel(v.end) + ' IST']);
+        if (v.message) rows.push(['Message', v.message]);
+        const summary = get('summary');
+        summary.replaceChildren();
+        for (const [label, answer] of rows) {
+            const row = document.createElement('div');
+            const term = document.createElement('dt');
+            const detail = document.createElement('dd');
+            term.textContent = label;
+            detail.textContent = answer;
+            row.append(term, detail);
+            summary.append(row);
+        }
+        get('title').textContent = 'Review Your Enquiry';
+        form.hidden = true;
+        review.hidden = false;
+        review.querySelector('.se-scroll').scrollTop = 0;
+        review.querySelector('.se-info').focus({preventScroll:true});
+    });
+
+    dialog.querySelector('.se-edit').addEventListener('click', () => {
+        edit();
+        form.querySelector('.se-scroll').scrollTop = 0;
+        get('name').focus({preventScroll:true});
+    });
+    for (const btn of dialog.querySelectorAll('.se-x, .se-done')) {
+        btn.addEventListener('click', () => dialog.close());
+    }
+    dialog.addEventListener('close', () => {
+        if (opener?.isConnected) opener.focus({preventScroll:true});
+    });
+
+    // Keep the original hero button, its position and its colours.
+    // You may also add data-sohala-enquiry to any other trigger.
+    const selector = '[data-sohala-enquiry], a, button, [role="button"], input[type="button"]';
+    function isTrigger(el) {
+        if (el.hasAttribute('data-sohala-enquiry')) return true;
+        const label = el.textContent.trim() || el.getAttribute('aria-label') || el.value || '';
+        return /^plan\s*your\s*event$/i.test(label.replace(/[^a-z0-9]/gi, ' ').trim());
+    }
+    function prepare(el) {
+        if (el.disabled) el.disabled = false;
+        el.classList.remove("disabled");
+        el.removeAttribute("aria-disabled");
+        el.setAttribute('aria-haspopup', 'dialog');
+        el.setAttribute('aria-controls', dialog.id);
+    }
+    for (const el of document.querySelectorAll(selector)) {
+        if (isTrigger(el)) prepare(el);
+    }
+    document.addEventListener('click', event => {
+        const el = event.target.closest?.(selector);
+        if (!el || dialog.contains(el) || !isTrigger(el)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (dialog.open) return;
+        opener = el;
+        prepare(el);
+        edit();
+        dialog.showModal();
+        form.querySelector('.se-scroll').scrollTop = 0;
+    }, true);
+})();
+</script>
+<!-- END SOHALA EVENT ENQUIRY -->
+
+<!-- SOHALA SCROLL REVEAL -->
+<script>
+(() => {
+    if (!window.IntersectionObserver || !Element.prototype.animate) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches) return;
+
+    const reveal = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const item = entry.target;
+            reveal.unobserve(item);
+            if (motion.matches || item.contains(document.activeElement)) continue;
+
+            item.animate([
+                { opacity: 0.2, translate: '0 12px' },
+                { opacity: 1, translate: '0 0' }
+            ], {
+                duration: 500,
+                easing: 'cubic-bezier(.22, .65, .35, 1)'
+            });
+        }
+    });
+
+    // Leave the banner, form, moving slides and map untouched.
+    const targets = document.querySelectorAll(`
+        section:is(#about, #about-us, .about-section),
+        section:is(#cafe, #our-cafe, .cafe-section),
+        #events h2,
+        section:is(#fit-fun, #fit-and-fun, #fitFun, .fit-fun-section) :is(h2, h3, img),
+        #gallery #sg-heading,
+        #reviews #sr-title,
+        #find-us #sf-title,
+        #find-us .sf-details
+    `);
+
+    for (const item of targets) {
+        if (item.closest('dialog, .modal, header, nav, [hidden]')) continue;
+        if (item.getBoundingClientRect().top < window.innerHeight) continue;
+        reveal.observe(item);
+    }
+})();
+</script>
+<!-- END SOHALA SCROLL REVEAL -->
+
+<script>
+(() => {
+    const header = document.querySelector('.sohala-navbar');
+    if (!header || document.getElementById('sohala-navigation-styles')) return;
+
+    const styles = document.createElement('style');
+    styles.id = 'sohala-navigation-styles';
+    styles.textContent = `
+        html:root {
+            scroll-padding-top: var(--sohala-header-height, 88px);
+            scroll-behavior: smooth;
+        }
+
+        /* Count the header only once, including on Gallery, Reviews and Find Us. */
+        body section[id] {
+            scroll-margin-top: 0 !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html:root { scroll-behavior: auto !important; }
+        }
+    `;
+    document.head.appendChild(styles);
+
+    function measureHeader() {
+        const height = Math.ceil(header.getBoundingClientRect().height);
+        if (height > 0) {
+            document.documentElement.style.setProperty('--sohala-header-height', height + 'px');
+        }
+    }
+
+    measureHeader();
+    if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(measureHeader);
+        observer.observe(header, { box: 'border-box' });
+    } else {
+        window.addEventListener('resize', measureHeader);
+        window.addEventListener('load', measureHeader);
+    }
+})();
+</script>
+
+<dialog id="sohala-booking" aria-labelledby="sb-title">
+  <div class="sb-top">
+    <h2 id="sb-title">Book a slot</h2>
+    <button type="button" id="sb-x" aria-label="Close booking" autofocus>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="sb-body">
+    <form id="sb-form" method="dialog" novalidate>
+      <fieldset id="sb-court" aria-label="Court booking">
+        <div class="sb-row sb-date-row">
+          <label>Date
+            <input type="date" id="sb-date" required>
+          </label>
+          <label>Participants
+            <input type="number" id="sb-people" min="1" step="1" value="1" inputmode="numeric" required>
+          </label>
+        </div>
+
+        <label class="sb-slot" for="sb-time">
+          <span>Time slot <small id="sb-hours"></small></span>
+          <select id="sb-time" required></select>
+        </label>
+        <p id="sb-notice" role="status" hidden></p>
+
+        <div class="sb-quote">
+          <div class="sb-price-row">
+            <div>
+              <span class="sb-label" id="sb-length">Duration</span>
+              <div class="sb-step" role="group" aria-labelledby="sb-length">
+                <button type="button" id="sb-minus" aria-label="Remove 30 minutes">−</button>
+                <span id="sb-duration" aria-live="polite"></span>
+                <button type="button" id="sb-plus" aria-label="Add 30 minutes">+</button>
+              </div>
+            </div>
+            <div class="sb-cost">
+              <label for="sb-total">Estimated total</label>
+              <output id="sb-total" aria-live="polite" aria-atomic="true"></output>
+            </div>
+          </div>
+          <p id="sb-rate"></p>
+        </div>
+      </fieldset>
+
+      <fieldset id="sb-batches" hidden disabled>
+        <legend>Choose your batch <small>1 hour · IST</small></legend>
+        <p class="sb-period">Morning</p>
+        <div class="sb-batch-row">
+          <label><input type="radio" name="sb-batch" value="6:00 AM – 7:00 AM" required>6:00 – 7:00 AM</label>
+          <label><input type="radio" name="sb-batch" value="7:00 AM – 8:00 AM" required>7:00 – 8:00 AM</label>
+        </div>
+        <p class="sb-period">Evening</p>
+        <div class="sb-batch-row">
+          <label><input type="radio" name="sb-batch" value="5:00 PM – 6:00 PM" required>5:00 – 6:00 PM</label>
+          <label><input type="radio" name="sb-batch" value="6:00 PM – 7:00 PM" required>6:00 – 7:00 PM</label>
+        </div>
+      </fieldset>
+
+      <div class="sb-row sb-contact">
+        <label>Name
+          <input id="sb-name" type="text" autocomplete="name" placeholder="Your full name" maxlength="100" required>
+        </label>
+        <label>Phone
+          <input id="sb-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit number" maxlength="24" required>
+        </label>
+      </div>
+      <p id="sb-error" role="alert" hidden></p>
+      <button class="sb-primary" type="submit"><span id="sb-action">Review Booking</span>
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+          <path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <p class="sb-note" id="sb-note">Preview only. No slot will be reserved.</p>
+    </form>
+
+    <div id="sb-review" hidden>
+      <p class="sb-info" tabindex="-1">This is a preview. No booking has been made or sent.</p>
+      <dl id="sb-summary"></dl>
+      <div class="sb-row">
+        <button type="button" id="sb-edit">Edit details</button>
+        <button type="button" id="sb-done" class="sb-primary">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('sohala-booking');
+  if (!dialog || dialog.dataset.ready) return;
+  dialog.dataset.ready = 'true';
+
+  // Sample prices in rupees per 30 minutes for the entire group.
+  const rates = { Pickleball: 200, Basketball: 200 };
+  const activities = [...Object.keys(rates), 'Yoga'];
+  const opens = 9 * 60;    // 9 AM, in minutes after midnight
+  const closes = 23 * 60;  // 11 PM
+  const step = 30;
+
+  const styles = document.createElement('style');
+  styles.textContent = `
+html:has(#sohala-booking[open]), body:has(#sohala-booking[open]) { overflow: hidden; }
+#sohala-booking {
+  --sb-ink: #284731;
+  --sb-green: #526b55;
+  --sb-border: #d8d3c5;
+  --sb-pad: clamp(16px, 4vw, 30px);
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(540px, calc(100% - 24px));
+  max-width: none;
+  height: fit-content;
+  max-height: 94vh;
+  max-height: 94dvh;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: #fffaf2;
+  color: #354435;
+  color-scheme: light;
+  text-align: left;
+  font: 400 16px/1.4 "DM Sans", system-ui, sans-serif;
+  box-shadow: 0 20px 70px #14251838;
+}
+#sohala-booking[open] { display: flex; flex-direction: column; }
+#sohala-booking:not([open]), #sohala-booking [hidden] { display: none !important; }
+#sohala-booking::backdrop { background: rgba(18,29,21,.55); }
+#sohala-booking * { box-sizing: border-box; min-width: 0; }
+#sohala-booking :is(h2, p, label, form, dl, dt, dd) { margin: 0; padding: 0; }
+#sohala-booking .sb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  padding: 12px var(--sb-pad);
+  border-bottom: 1px solid #e5dac7;
+}
+#sohala-booking #sb-title {
+  color: var(--sb-ink);
+  font: 400 clamp(25px, 6.8vw, 33px)/1.2 "Playfair", "Playfair Display", Georgia, serif;
+  text-transform: none;
+  letter-spacing: -.5px;
+}
+#sohala-booking .sb-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 14px;
+  padding: 20px var(--sb-pad) 18px;
+  scrollbar-width: thin;
+}
+#sohala-booking #sb-form { display: grid; gap: 17px; }
+#sohala-booking #sb-court { display: grid; gap: inherit; border: 0; margin: 0; padding: 0; }
+#sohala-booking .sb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#sohala-booking .sb-date-row { grid-template-columns: 1.45fr 1fr; }
+#sohala-booking :is(label, .sb-label) {
+  display: block;
+  font: 600 14px/1.4 "DM Sans", system-ui, sans-serif;
+  color: #354435;
+}
+#sohala-booking :is(input:not([type="radio"]), select) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 46px;
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  background: white;
+  color: #303931;
+  border: 1px solid var(--sb-border);
+  border-radius: 6px;
+  font: 400 16px/1.3 "DM Sans", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#sohala-booking input::-webkit-date-and-time-value { text-align: left; }
+#sohala-booking .sb-slot > span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#sohala-booking small { font-size: 12px; font-weight: 400; color: #63695c; }
+#sohala-booking button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  border-radius: 6px;
+  border: 1px solid #9ba896;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--sb-ink);
+  font: 500 16px/1.25 "DM Sans", system-ui, sans-serif;
+  text-transform: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#sohala-booking #sb-x { border: 0; flex: 0 0 44px; margin-right: -9px; }
+#sohala-booking #sb-batches { border: 0; margin: 0; padding: 0; }
+#sohala-booking #sb-batches legend {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  width: 100%;
+  float: none;
+  padding: 0;
+  margin: 0;
+  font: 600 16px/1.4 "DM Sans", system-ui, sans-serif;
+  color: var(--sb-ink);
+}
+#sohala-booking .sb-period { margin: 13px 0 6px; font-size: 14px; font-weight: 600; }
+#sohala-booking .sb-batch-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 137px), 1fr));
+  gap: 8px;
+}
+#sohala-booking .sb-batch-row label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 47px;
+  padding: 8px 5px;
+  border-radius: 6px;
+  border: 1px solid var(--sb-border);
+  background: #fffefa;
+  font-size: clamp(13px, 3.6vw, 15px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+#sohala-booking .sb-batch-row input {
+  appearance: auto;
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--sb-green);
+  cursor: pointer;
+}
+#sohala-booking .sb-batch-row label:has(input:checked) {
+  border-color: var(--sb-green);
+  color: var(--sb-ink);
+  background: #edf0e6;
+  box-shadow: inset 0 0 0 1px var(--sb-green);
+}
+#sohala-booking .sb-quote {
+  background: #edf0e6;
+  border: 1px solid #dbe1d1;
+  border-radius: 9px;
+  padding: 14px;
+}
+#sohala-booking .sb-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+#sohala-booking .sb-step {
+  display: flex;
+  align-items: center;
+  background: #fffef9;
+  border: 1px solid #c5cdbb;
+  border-radius: 6px;
+  margin-top: 7px;
+}
+#sohala-booking .sb-step button {
+  border: 0;
+  width: 44px;
+  padding: 0;
+  font-size: 22px;
+  font-weight: 400;
+}
+#sohala-booking #sb-duration {
+  width: 78px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+#sohala-booking .sb-cost { text-align: right; }
+#sohala-booking #sb-total {
+  display: block;
+  margin-top: 7px;
+  padding: 0;
+  color: var(--sb-ink);
+  font: 500 29px/46px Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#sohala-booking #sb-rate {
+  border-top: 1px solid #d3dacb;
+  margin-top: 12px;
+  padding-top: 9px;
+  font-size: 13px;
+  color: #465d49;
+}
+#sohala-booking .sb-primary { background: var(--sb-green); color: #fff; min-height: 48px; border: 0; }
+#sohala-booking .sb-note { font-size: 13px; text-align: center; color: #63645c; margin-top: -9px; }
+#sohala-booking #sb-notice { color: #685131; font-size: 13px; margin-top: -10px; }
+#sohala-booking #sb-error { font-size: 14px; color: #a22f20; }
+#sohala-booking [aria-invalid="true"] { border-color: #a22f20; }
+#sohala-booking button:disabled { opacity: .45; cursor: default; }
+#sohala-booking :is(button, input, select):focus-visible {
+  outline: 2px solid var(--sb-green);
+  outline-offset: 2px;
+}
+#sohala-booking .sb-info { padding: 12px; background: #edf0e6; font-size: 14px; border-radius: 6px; }
+#sohala-booking #sb-summary { margin: 15px 0 20px; }
+#sohala-booking #sb-summary > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5dac7;
+  font-size: 15px;
+}
+#sohala-booking dt { font-weight: 400; color: #626559; }
+#sohala-booking dd { color: var(--sb-ink); font-weight: 600; overflow-wrap: anywhere; }
+#sohala-booking #sb-summary > div:last-child { border: 0; }
+#sohala-booking #sb-summary > .sb-price-total { font-size: 18px; }
+@media (hover: hover) {
+  #sohala-booking button:enabled:hover { background: #e1e6d9; }
+  #sohala-booking .sb-primary:enabled:hover { background: #3c5740; }
+}
+@media (max-width: 500px) {
+  #sohala-booking .sb-contact { grid-template-columns: 1fr; }
+  #sohala-booking #sb-form { gap: 14px; }
+  #sohala-booking .sb-body { padding-block: 14px; }
+  #sohala-booking .sb-quote { padding: 11px; }
+  #sohala-booking .sb-price-row { gap: 8px; }
+  #sohala-booking .sb-cost label { font-size: 13px; }
+  #sohala-booking #sb-duration { width: 66px; font-size: 13px; }
+  #sohala-booking #sb-total { font-size: 26px; }
+  #sohala-booking .sb-date-row input { padding-inline: 7px; }
+}
+@media (max-width: 343px) {
+  #sohala-booking .sb-date-row { grid-template-columns: 1fr; }
+  #sohala-booking .sb-cost { display: flex; width: 100%; align-items: center; justify-content: space-between; }
+  #sohala-booking #sb-total { margin-top: 0; line-height: 1.4; }
+  #sohala-booking .sb-step { justify-content: space-between; }
+  #sohala-booking .sb-price-row > div { width: 100%; }
+}
+`;
+  document.head.appendChild(styles);
+
+  const get = id => dialog.querySelector('#sb-' + id);
+  const form = get('form'), review = get('review');
+  const day = get('date'), time = get('time'), people = get('people');
+  const fullName = get('name'), phone = get('phone');
+  const minus = get('minus'), plus = get('plus'), error = get('error');
+  const scrollArea = dialog.querySelector('.sb-body');
+  const money = value => '₹' + value.toLocaleString('en-IN');
+  let activity, opener, units = 1;
+  const isYoga = () => activity === 'Yoga';
+
+  const localClock = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  });
+
+  function venueNow(instant = new Date()) {
+    const p = Object.fromEntries(localClock.formatToParts(instant).map(x => [x.type, x.value]));
+    return { date: p.year + '-' + p.month + '-' + p.day, minutes: Number(p.hour) * 60 + Number(p.minute) };
+  }
+
+  function tomorrow(iso) {
+    const d = new Date(iso + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + 1);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function clock(minutes) {
+    const hour = Math.floor(minutes / 60);
+    return (hour % 12 || 12) + ':' + String(minutes % 60).padStart(2, '0') + (hour >= 12 ? ' PM' : ' AM');
+  }
+
+  function duration(count) {
+    const minutes = count * step;
+    if (minutes < 60) return minutes + ' min';
+    const h = Math.floor(minutes / 60);
+    return minutes % 60 ? h + 'h ' + (minutes % 60) + 'm' : h + (h === 1 ? ' hr' : ' hrs');
+  }
+
+  function range(start, count) {
+    return clock(start) + ' – ' + clock(start + step * count);
+  }
+
+  // These are possible times during opening hours, not live availability.
+  function slotStarts(date, count, now) {
+    const starts = [];
+    if (!date || date < now.date || !Number.isInteger(count) || count < 1) return starts;
+    for (let start = opens; start + count * step <= closes; start += step) {
+      if (date > now.date || start > now.minutes) starts.push(start);
+    }
+    return starts;
+  }
+
+  function estimate(key, count) {
+    return rates[key] * count;
+  }
+
+  function refresh(now = venueNow(), preferred = time.value) {
+    if (isYoga()) return;
+    day.min = now.date;
+    const starts = slotStarts(day.value, units, now);
+    const hasSlot = starts.length > 0;
+    time.replaceChildren();
+    for (const start of starts) time.add(new Option(range(start, units), String(start)));
+    if (hasSlot) {
+      time.value = String(starts.includes(Number(preferred)) ? Number(preferred) : starts[0]);
+    } else {
+      time.add(new Option('Choose another date', ''));
+    }
+    time.disabled = !hasSlot;
+    const start = Number(time.value);
+    minus.disabled = units === 1;
+    plus.disabled = !hasSlot || start + (units + 1) * step > closes;
+
+    get('duration').textContent = duration(units);
+    get('total').textContent = hasSlot ? money(estimate(activity, units)) : '—';
+    get('rate').textContent = money(rates[activity]) + ' per ' + step + ' min for the whole group';
+
+    let notice = '';
+    if (!day.value) notice = 'Select a date to see time slots.';
+    else if (day.value < now.date) notice = 'Please choose today or a future date.';
+    else if (!hasSlot) {
+      notice = slotStarts(day.value, 1, now).length
+        ? 'Try a shorter duration or a later date.'
+        : 'No more slots today. Choose a later date.';
+    } else if (plus.disabled) {
+      notice = 'This slot ends at closing time. Choose an earlier start or another date for more time.';
+    }
+    get('notice').textContent = notice;
+    get('notice').hidden = !notice;
+  }
+
+  function clearError() {
+    error.hidden = true;
+    error.textContent = '';
+    for (const field of form.querySelectorAll('[aria-invalid]')) {
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+    }
+  }
+
+  function fail(field, message) {
+    field.setAttribute('aria-invalid', 'true');
+    field.setAttribute('aria-describedby', error.id);
+    error.hidden = false;
+    error.textContent = message;
+    field.focus();
+  }
+
+  form.addEventListener('input', clearError);
+  for (const el of [day, time]) {
+    el.addEventListener('change', () => {
+      clearError();
+      refresh();
+    });
+  }
+
+  function changeLength(delta) {
+    const now = venueNow();
+    const start = Number(time.value);
+    const count = units + delta;
+    if (count < 1) return;
+    clearError();
+    if (delta > 0 && (!time.value || !slotStarts(day.value, count, now).includes(start))) {
+      refresh(now);
+      return;
+    }
+    units = count;
+    refresh(now);
+  }
+  minus.addEventListener('click', () => changeLength(-1));
+  plus.addEventListener('click', () => changeLength(1));
+
+  function showForm() {
+    review.hidden = true;
+    form.hidden = false;
+    const yoga = isYoga();
+    get('court').hidden = yoga;
+    get('court').disabled = yoga;
+    get('batches').hidden = !yoga;
+    get('batches').disabled = !yoga;
+    get('title').textContent = yoga ? 'Join a Yoga Batch' : 'Book ' + activity;
+    get('action').textContent = yoga ? 'Review Registration' : 'Review Booking';
+    get('note').textContent = yoga ? 'Preview only. No registration will be sent.' : 'Preview only. No slot will be reserved.';
+    scrollArea.scrollTop = 0;
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    clearError();
+    const yoga = isYoga();
+    const rows = [];
+    if (yoga) {
+      const choice = get('batches').querySelector('input:checked');
+      if (!choice) return fail(get('batches').querySelector('input'), 'Choose a morning or evening yoga batch.');
+      rows.push(['Class', 'Yoga'], ['Batch (IST)', choice.value]);
+    } else {
+      const now = venueNow();
+      const start = Number(time.value);
+      if (!day.value || day.value < now.date) {
+        refresh(now);
+        return fail(day, 'Choose today or a future date.');
+      }
+      if (!time.value || !slotStarts(day.value, units, now).includes(start)) {
+        refresh(now);
+        return time.disabled
+          ? fail(day, 'Choose another date or shorten the duration.')
+          : fail(time, 'That start time has passed. Check the new time before reviewing.');
+      }
+      const count = Number(people.value);
+      if (!Number.isSafeInteger(count) || count < 1) return fail(people, 'Enter a whole number of participants, at least 1.');
+
+      const date = new Date(day.value + 'T00:00:00Z').toLocaleDateString('en-IN', {
+        day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
+      });
+      rows.push(['Activity', activity], ['Date', date], ['Time (IST)', range(start, units)],
+                ['Duration', duration(units)], ['Participants', String(count)]);
+    }
+    if (!fullName.value.trim()) return fail(fullName, 'Enter your name.');
+    const digits = phone.value.replace(/[\s().-]/g, '');
+    if (!/^(?:\+91|91|0)?[1-9]\d{9}$/.test(digits)) return fail(phone, 'Enter a 10-digit Indian phone number, with or without +91.');
+
+    rows.push(['Name', fullName.value.trim()], ['Phone', phone.value.trim()]);
+    if (!yoga) {
+      rows.push(['Group rate', money(rates[activity]) + ' / ' + step + ' min'],
+                ['Estimated total', money(estimate(activity, units))]);
+    }
+    const summary = get('summary');
+    summary.replaceChildren();
+    for (const [label, value] of rows) {
+      const row = document.createElement('div');
+      if (label === 'Estimated total') row.className = 'sb-price-total';
+      const term = document.createElement('dt');
+      const detail = document.createElement('dd');
+      term.textContent = label;
+      detail.textContent = value;
+      row.append(term, detail);
+      summary.appendChild(row);
+    }
+    form.hidden = true;
+    review.hidden = false;
+    get('title').textContent = yoga ? 'Review registration' : 'Review booking';
+    const info = review.querySelector('.sb-info');
+    info.textContent = yoga ? 'Preview only. Your yoga registration has not been sent.'
+                            : 'This is a preview. No booking has been made or sent.';
+    scrollArea.scrollTop = 0;
+    info.focus({ preventScroll: true });
+  });
+
+  get('edit').addEventListener('click', () => {
+    showForm();
+    if (!isYoga()) refresh();
+    const firstField = isYoga() ? get('batches').querySelector('input:checked') || fullName : day;
+    firstField.focus({ preventScroll: true });
+  });
+  for (const button of [get('x'), get('done')]) {
+    button.addEventListener('click', () => dialog.close());
+  }
+  dialog.addEventListener('close', () => {
+    form.reset();
+    get('summary').replaceChildren();
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  });
+
+  function openBooking(button, key) {
+    if (dialog.open) return;
+    opener = button;
+    activity = key;
+    units = 1;
+    form.reset();
+    clearError();
+    showForm();
+    if (!isYoga()) {
+      const now = venueNow();
+      day.value = slotStarts(now.date, units, now).length ? now.date : tomorrow(now.date);
+      get('hours').textContent = clock(opens) + ' – ' + clock(closes) + ' IST';
+      refresh(now, '');
+    }
+    dialog.showModal();
+    scrollArea.scrollTop = 0;
+  }
+
+  // Enable the existing three Fit & Fun buttons without changing other buttons.
+  const buttons = document.querySelectorAll(
+    '.activity-book-btn, #fit-fun button[data-activity], #fit-fun a[data-activity]'
+  );
+  for (const button of buttons) {
+    const label = button.dataset.activity || button.closest('.activity-card')?.querySelector('.activity-name')?.textContent;
+    const key = activities.find(name => name.toLowerCase() === label?.trim().toLowerCase());
+    if (!key) continue;
+    button.removeAttribute('disabled');
+    button.removeAttribute('aria-disabled');
+    button.classList.remove('disabled');
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', dialog.id);
+    if (key === 'Yoga') {
+      button.textContent = 'Book Your Slot';
+      button.setAttribute('aria-label', 'Book your slot in a yoga batch');
+    } else {
+      button.setAttribute('aria-label', 'Book ' + key + ' now');
+    }
+    button.style.cursor = 'pointer';
+    button.style.pointerEvents = 'auto';
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      openBooking(button, key);
+    });
+  }
+})();
+</script>
+
+
+</body>
+
+</html>
